@@ -1,6 +1,7 @@
 """PerfKit.run_collect 编排的单元测试：假后端注入，不碰 adb 与真机。"""
 
 import json
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -11,6 +12,14 @@ from mobile_perf.judge import JudgeSpec
 from mobile_perf.keeper import CheckResult
 from mobile_perf.kit import CollectError, PerfKit, TrendError
 from mobile_perf.store import PerfStore
+
+
+def _recent_run_id() -> str:
+    """近期时间戳的 run_id。run 目录名里的日期会被 enforce_retention 按
+    keep_days(默认 30 天)判过期清理，硬编码日期随日历越界会让测试在
+    30 天后开始失败（2026-11 实测的时间炸弹），故统一用动态近期日期。"""
+    stamp = (datetime.now() - timedelta(minutes=1)).strftime("%Y%m%d-%H%M%S")
+    return f"run-{stamp}-abcd"
 
 
 class FakeHarnessBackend:
@@ -349,16 +358,17 @@ def test_run_collect_aggregates_metrics_into_store_and_report(tmp_path):
     store = PerfStore(tmp_path / "data" / "mobile_perf.db")
     kit = make_solopi_kit(tmp_path, backend, adb_runner=adb, store=store)
 
+    run_id = _recent_run_id()
     report = kit.run_collect(
         target="tv.danmaku.bili",
         items=["Memory"],
         duration_s=30.0,
-        host_run_id="run-20261025-100000-abcd",
+        host_run_id=run_id,
         runs_dir=tmp_path / "runs",
         supplement=False,  # 本测试只关注 integrity 事件，补采单独覆盖
     )
 
-    rows = store.fetch_metrics("run-20261025-100000-abcd")
+    rows = store.fetch_metrics(run_id)
     assert len(rows) == 1
     assert rows[0]["metric_key"] == "mem_pss_mb"
     assert rows[0]["min"] == 10.0
@@ -372,7 +382,7 @@ def test_run_collect_aggregates_metrics_into_store_and_report(tmp_path):
     assert report["integrity"]["deviceDirRemoved"] is True
 
     assert adb.removed == [backend.REMOTE]  # 校验通过才删设备端
-    artifacts = store.fetch_run_artifacts("run-20261025-100000-abcd")
+    artifacts = store.fetch_run_artifacts(run_id)
     assert artifacts  # 产物目录入 runs_artifacts
 
 
@@ -385,11 +395,12 @@ def test_run_collect_keeps_device_dir_and_alarms_on_row_mismatch(tmp_path):
         logwatch_factory=lambda **kw: NoopWatcher(),
     )
 
+    run_id = _recent_run_id()
     report = kit.run_collect(
         target="tv.danmaku.bili",
         items=["Memory"],
         duration_s=30.0,
-        host_run_id="run-20261025-100000-abcd",
+        host_run_id=run_id,
         runs_dir=tmp_path / "runs",
         supplement=False,  # 本测试只关注 integrity 事件，补采单独覆盖
     )
@@ -398,13 +409,13 @@ def test_run_collect_keeps_device_dir_and_alarms_on_row_mismatch(tmp_path):
     assert report["integrity"]["deviceRowCheck"] == "failed"
     assert report["integrity"]["deviceDirRemoved"] is False
 
-    events = store.fetch_events("run-20261025-100000-abcd")
+    events = store.fetch_events(run_id)
     assert [e["kind"] for e in events] == ["integrity_warning"]
     assert events[0]["detail"]["reason"] == "row_count_mismatch"
     assert events[0]["detail"]["deviceDirKept"] is True
 
     # 本地已拉到的数据仍聚合入库
-    assert store.fetch_metrics("run-20261025-100000-abcd")
+    assert store.fetch_metrics(run_id)
 
 
 def test_run_collect_skips_device_probe_without_remote_path(tmp_path):
@@ -441,7 +452,7 @@ def test_run_collect_enforces_local_retention(tmp_path):
         items=["CPU"],
         duration_s=30.0,
 
-        host_run_id="run-20261025-100000-abcd",
+        host_run_id=_recent_run_id(),
         runs_dir=tmp_path / "runs",
         supplement=False,  # 本测试只关注 integrity 事件，补采单独覆盖
     )
