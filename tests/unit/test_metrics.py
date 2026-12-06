@@ -39,9 +39,17 @@ def test_dictionary_contains_design_v03_plus_calibrated_keys():
         # 逐帧口径（ticket 15，source=pc_supplement，gfxinfo framestats）
         "app_frame_p50_ms",
         "app_frame_p90_ms",
+        "app_frame_p95_ms",
         "app_frame_p99_ms",
+        "app_frame_max_ms",
         "app_frame_jank_ratio_pct",
         "app_frame_count",
+        "app_frame_build_p90_ms",
+        "app_frame_build_p95_ms",
+        "app_frame_build_max_ms",
+        "app_frame_raster_p90_ms",
+        "app_frame_raster_p95_ms",
+        "app_frame_raster_max_ms",
         # GPU 应用级显存（ticket 16，source=pc_supplement）
         "gpu_mem_mb",
         # 弱网直通档（ticket 17，source=pc_supplement，代理侧连接耗时）

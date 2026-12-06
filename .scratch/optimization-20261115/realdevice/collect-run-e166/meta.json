@@ -1,0 +1,51 @@
+{
+  "runId": "run-20261128-124233-e166",
+  "target": "com.sinosoft.trainapp",
+  "items": [
+    "CPU",
+    "Memory"
+  ],
+  "serial": "749622c9",
+  "deviceProfile": "Xiaomi-2206123SC-Android14",
+  "hostRunId": null,
+  "startedAt": "2026-11-28T12:42:33+08:00",
+  "stoppedAt": "2026-11-28T12:43:06+08:00",
+  "durationS": 31.687,
+  "soloSessionId": "473a385b-754b-44a4-b0fc-9451b2aa869a",
+  "marks": [],
+  "status": "stopped",
+  "integrity": {
+    "deviceRowCheck": "passed",
+    "deviceDirRemoved": true
+  },
+  "supplement": {
+    "enabled": true,
+    "intervalS": 2.0,
+    "rounds": 14,
+    "errors": 0,
+    "degraded": [
+      {
+        "key": "app_fd_count",
+        "reason": "output_unparseable_or_unsupported",
+        "stages": [
+          "fd_not_readable"
+        ]
+      }
+    ],
+    "gpuSource": "kgsl_gpubusy",
+    "clockOffsetS": -0.596,
+    "clockOffsetSource": "keeper",
+    "csv": "D:\\workspace\\claudecode-test\\moblie-xn\\runs\\run-20261128-124233-e166\\artifacts\\supplement_thermal_gpu.csv"
+  },
+  "frames": null,
+  "pages": null,
+  "network": null,
+  "startup": null,
+  "logwatch": {
+    "enabled": true,
+    "crashCount": 0,
+    "anrCount": 0,
+    "unattributedCount": 0
+  },
+  "jank": null
+}

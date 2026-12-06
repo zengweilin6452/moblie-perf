@@ -1,0 +1,10 @@
+{"t": 1794039911.910408, "ev": "params", "latencyMs": 0.0, "downKbps": 0.0, "upKbps": 0.0, "lossPct": 0.0, "lossMode": "none", "tier": "decrypt", "harEnabled": true}
+{"t": 1794039912.039182, "ev": "client_connected", "cid": "08a2f3ca-c56f-4c8d-8503-80c960e8098b"}
+{"t": 1794039912.040187, "ev": "client_disconnected", "cid": "08a2f3ca-c56f-4c8d-8503-80c960e8098b", "error": "None"}
+{"t": 1794039912.291733, "ev": "client_connected", "cid": "27743b40-b167-4a78-8169-0612ce26692d"}
+{"t": 1794039912.293733, "ev": "http_request", "fid": "c7700a3b-b0db-4550-9f55-43672ea38560", "cid": "27743b40-b167-4a78-8169-0612ce26692d", "method": "GET", "host": "127.0.0.1", "path": "/probe?token=HAR_PROBE_SECRET"}
+{"t": 1794039912.295239, "ev": "server_connect", "cid": "27743b40-b167-4a78-8169-0612ce26692d", "host": "127.0.0.1", "port": 2610}
+{"t": 1794039912.29625, "ev": "server_connected", "cid": "27743b40-b167-4a78-8169-0612ce26692d"}
+{"t": 1794039912.297249, "ev": "api_request", "fid": "c7700a3b-b0db-4550-9f55-43672ea38560", "host": "127.0.0.1", "method": "GET", "route": "GET /probe", "status": 200, "durationMs": 3.516, "sizeBytes": 48}
+{"t": 1794039912.300248, "ev": "server_disconnected", "cid": "27743b40-b167-4a78-8169-0612ce26692d"}
+{"t": 1794039912.300248, "ev": "client_disconnected", "cid": "27743b40-b167-4a78-8169-0612ce26692d", "error": "None"}

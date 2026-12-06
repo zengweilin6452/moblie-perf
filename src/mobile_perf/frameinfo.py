@@ -59,6 +59,7 @@ _COL = {
     "flags": 0,
     "vsync_id": 1,
     "intended_vsync": 2,
+    "issue_draw_commands_start": 14,
     "frame_completed": 16,
     "frame_interval": 11,  # 表头第 10 列声称是它，实为 FrameStartTime 时间戳
 }
@@ -76,14 +77,28 @@ FROZEN_FRAME_MS = 700.0
 # 入库 canonical key（metrics.METRICS 中登记）
 METRIC_P50 = "app_frame_p50_ms"
 METRIC_P90 = "app_frame_p90_ms"
+METRIC_P95 = "app_frame_p95_ms"
 METRIC_P99 = "app_frame_p99_ms"
+METRIC_MAX = "app_frame_max_ms"
 METRIC_JANK_RATIO = "app_frame_jank_ratio_pct"
 METRIC_COUNT = "app_frame_count"
 METRIC_FROZEN_RATIO = "app_frame_frozen_ratio_pct"
 METRIC_JANK_STREAK = "app_frame_jank_streak_max"
+METRIC_BUILD_P90 = "app_frame_build_p90_ms"
+METRIC_BUILD_P95 = "app_frame_build_p95_ms"
+METRIC_BUILD_MAX = "app_frame_build_max_ms"
+METRIC_RASTER_P90 = "app_frame_raster_p90_ms"
+METRIC_RASTER_P95 = "app_frame_raster_p95_ms"
+METRIC_RASTER_MAX = "app_frame_raster_max_ms"
+# 永远可产出的会话级指标（只要有帧样本）
 STAT_METRIC_KEYS = (
-    METRIC_P50, METRIC_P90, METRIC_P99, METRIC_JANK_RATIO, METRIC_COUNT,
-    METRIC_FROZEN_RATIO, METRIC_JANK_STREAK,
+    METRIC_P50, METRIC_P90, METRIC_P95, METRIC_P99, METRIC_MAX, METRIC_JANK_RATIO,
+    METRIC_COUNT, METRIC_FROZEN_RATIO, METRIC_JANK_STREAK,
+)
+# 仅当样本带 build/raster 分界时才产出；缺分界列时不得用帧耗时冒充
+PHASE_METRIC_KEYS = (
+    METRIC_BUILD_P90, METRIC_BUILD_P95, METRIC_BUILD_MAX,
+    METRIC_RASTER_P90, METRIC_RASTER_P95, METRIC_RASTER_MAX,
 )
 
 DEFAULT_INTERVAL_S = 2.0
@@ -103,6 +118,8 @@ class FrameSample:
     duration_ms: float
     interval_ms: float | None
     completed_s: float | None = None
+    build_ms: float | None = None
+    raster_ms: float | None = None
 
 
 def parse_framestats(text: str) -> list[FrameSample]:
@@ -154,12 +171,32 @@ def _row_to_sample(row: list[str]) -> FrameSample | None:
     duration_ms = (completed - intended) / _NS_PER_MS
     if duration_ms < 0:
         return None
+    build_ms, raster_ms = _phase_ms(row, intended, completed)
     return FrameSample(
         vsync_id=row[_COL["vsync_id"]],
         duration_ms=duration_ms,
         interval_ms=_interval_ms(row),
         completed_s=completed / 1e9,
+        build_ms=build_ms,
+        raster_ms=raster_ms,
     )
+
+
+def _phase_ms(
+    row: list[str], intended: int, completed: int
+) -> tuple[float | None, float | None]:
+    """按 IssueDrawCommandsStart 拆出 build/raster；分界列缺失或不合理则两者皆 None。
+
+    分界取「绘制命令下发」时刻：之前是应用侧（输入/动画/遍历/录制），之后是渲染侧。
+    两者之和恒等于帧耗时，因此可以互相校验。
+    """
+    try:
+        handoff = int(row[_COL["issue_draw_commands_start"]])
+    except (IndexError, TypeError, ValueError):
+        return None, None
+    if handoff <= 0 or handoff < intended or handoff > completed:
+        return None, None
+    return (handoff - intended) / _NS_PER_MS, (completed - handoff) / _NS_PER_MS
 
 
 def _interval_ms(row: list[str]) -> float | None:
@@ -208,39 +245,69 @@ def frame_stats(samples: list[FrameSample]) -> dict[str, Any]:
         "count": count,
         "p50": metrics_module.percentile(durations, 0.5),
         "p90": metrics_module.percentile(durations, 0.9),
+        "p95": metrics_module.percentile(durations, 0.95),
         "p99": metrics_module.percentile(durations, 0.99),
+        "max": durations[-1],
         "jankRatioPct": janky / count * 100.0,
         "jankCount": janky,
         "frozenCount": frozen,
         "frozenRatioPct": frozen / count * 100.0,
         "jankStreakMax": streak_max,
         "refreshHz": (1000.0 / fallback_interval) if fallback_interval else None,
+        **_phase_stats(samples),
     }
 
 
-def aggregate_from_samples(samples: list[FrameSample]) -> list[dict[str, Any]]:
-    """把逐帧样本聚成 7 个可入库行；无样本返回空列表。
+def _phase_stats(samples: list[FrameSample]) -> dict[str, Any]:
+    """build/raster 分位；任一侧无分界数据则该侧整体缺省，不以帧耗时冒充。"""
+    result: dict[str, Any] = {}
+    for prefix, attribute in (("build", "build_ms"), ("raster", "raster_ms")):
+        raw = (getattr(sample, attribute) for sample in samples)
+        values = sorted(value for value in raw if value is not None)
+        if not values:
+            continue
+        result[f"{prefix}Count"] = len(values)
+        result[f"{prefix}P90"] = metrics_module.percentile(values, 0.9)
+        result[f"{prefix}P95"] = metrics_module.percentile(values, 0.95)
+        result[f"{prefix}Max"] = values[-1]
+    return result
 
-    P50/P90/P99、超时帧占比、冻帧占比与最长连续超时帧段都是会话级单样本结论
-    （聚合字段填单值），``app_frame_count`` 为实际采到的帧数，同时充当 judge
-    的样本下限依据。
+
+def aggregate_from_samples(samples: list[FrameSample]) -> list[dict[str, Any]]:
+    """把逐帧样本聚成可入库行；无样本返回空列表。
+
+    前 ``STAT_METRIC_KEYS`` 行永远产出（只要有帧）；build/raster 行只在样本带
+    分界数据时追加，缺分界列时如实不产出，不以帧耗时冒充。
     """
     stats = frame_stats(samples)
     if not stats:
         return []
-    return [
+    rows = [
         metrics_module.aggregate_row(METRIC_P50, [stats["p50"]]),
         metrics_module.aggregate_row(METRIC_P90, [stats["p90"]]),
+        metrics_module.aggregate_row(METRIC_P95, [stats["p95"]]),
         metrics_module.aggregate_row(METRIC_P99, [stats["p99"]]),
+        metrics_module.aggregate_row(METRIC_MAX, [stats["max"]]),
         metrics_module.aggregate_row(METRIC_JANK_RATIO, [stats["jankRatioPct"]]),
         metrics_module.aggregate_row(METRIC_COUNT, [float(stats["count"])]),
         metrics_module.aggregate_row(METRIC_FROZEN_RATIO, [stats["frozenRatioPct"]]),
         metrics_module.aggregate_row(METRIC_JANK_STREAK, [float(stats["jankStreakMax"])]),
     ]
+    for key, stat_key in (
+        (METRIC_BUILD_P90, "buildP90"),
+        (METRIC_BUILD_P95, "buildP95"),
+        (METRIC_BUILD_MAX, "buildMax"),
+        (METRIC_RASTER_P90, "rasterP90"),
+        (METRIC_RASTER_P95, "rasterP95"),
+        (METRIC_RASTER_MAX, "rasterMax"),
+    ):
+        if stat_key in stats:
+            rows.append(metrics_module.aggregate_row(key, [stats[stat_key]]))
+    return rows
 
 
 def write_frames_csv(path, samples: list[FrameSample]) -> Any:
-    """把逐帧样本落盘为 artifacts CSV（vsync_id/耗时/刷新周期），供报告重建。"""
+    """把逐帧样本落盘为 artifacts CSV（vsync_id/耗时/刷新周期/build/raster），供报告重建。"""
     from pathlib import Path
 
     path = Path(path)
@@ -248,7 +315,9 @@ def write_frames_csv(path, samples: list[FrameSample]) -> Any:
         return path
     with path.open("w", encoding="utf-8", newline="") as fh:
         writer = csv.writer(fh)
-        writer.writerow(["vsync_id", "duration_ms", "interval_ms", "completed_s"])
+        writer.writerow(
+            ["vsync_id", "duration_ms", "interval_ms", "completed_s", "build_ms", "raster_ms"]
+        )
         for sample in samples:
             writer.writerow(
                 [
@@ -256,6 +325,8 @@ def write_frames_csv(path, samples: list[FrameSample]) -> Any:
                     round(sample.duration_ms, 3),
                     "" if sample.interval_ms is None else round(sample.interval_ms, 3),
                     "" if sample.completed_s is None else round(sample.completed_s, 6),
+                    "" if sample.build_ms is None else round(sample.build_ms, 3),
+                    "" if sample.raster_ms is None else round(sample.raster_ms, 3),
                 ]
             )
     return path

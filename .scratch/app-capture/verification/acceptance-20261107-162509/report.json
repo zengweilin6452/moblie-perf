@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 1,
+  "runId": "acceptance-20261107-162509",
+  "target": "com.sinosoft.trainapp",
+  "items": [
+    "HAR"
+  ],
+  "serial": "749622c9",
+  "deviceProfile": "Xiaomi-2206123SC-Android14",
+  "hostRunId": null,
+  "startedAt": "2026-11-07T16:25:28",
+  "stoppedAt": "2026-11-07T16:25:28",
+  "durationS": 0.0,
+  "soloSessionId": null,
+  "marks": [],
+  "artifacts": [],
+  "metricsSummary": null,
+  "series": {},
+  "events": [
+    {
+      "kind": "capture_har",
+      "ts": "2026-11-07T16:25:28",
+      "detail": {
+        "enabled": true,
+        "status": "partial",
+        "path": "network/app.har",
+        "entriesPath": "network/app.har.entries.jsonl",
+        "entries": 1,
+        "sizeBytes": 1341,
+        "bodyMode": "metadata",
+        "redacted": true,
+        "truncated": false,
+        "truncatedReason": null,
+        "droppedEntries": 0,
+        "skippedEntries": 0,
+        "writerErrors": 0,
+        "httpsCoverage": "none",
+        "notTestedReason": "HTTPS 未解密：真机验收未安装 CA；HAR 仅包含真实明文 HTTP 请求",
+        "case": "plain_http"
+      }
+    },
+    {
+      "kind": "net_profile_decrypt_unavailable",
+      "ts": "2026-11-07T16:25:28",
+      "detail": {
+        "trust": "rejected",
+        "reason": "正式包不信任代理 CA",
+        "apiSamples": 0
+      }
+    },
+    {
+      "kind": "capture_har_acceptance",
+      "ts": "2026-11-07T16:25:28",
+      "detail": {
+        "passed": true,
+        "checks": {
+          "plainHARExists": true,
+          "plainHARHas200": true,
+          "plainHARNoConnect": true,
+          "plainHARSecretRedacted": true,
+          "plainHARSummaryEnabled": true,
+          "plainHARStatusHonest": true,
+          "plainCoverageHonest": true,
+          "plainDoctorClean": true,
+          "plainReverseRemoved": true,
+          "rejectedHARHonest": true,
+          "rejectedNoEmptyHAR": true,
+          "rejectedNoConnect": true,
+          "rejectedSecretRedacted": true,
+          "rejectedHttpsCoverageHonest": true,
+          "rejectedTrustOrExplanation": true,
+          "rejectedApiStillNotEffective": true,
+          "rejectedDoctorClean": true
+        }
+      }
+    }
+  ],
+  "startup": null,
+  "integrity": {
+    "deviceRowCheck": "not_applicable",
+    "deviceDirRemoved": false
+  },
+  "network": {
+    "profile": {
+      "name": "none",
+      "latencyMs": 0,
+      "downKbps": 0,
+      "upKbps": 0,
+      "lossPct": 0
+    },
+    "tier": "decrypt",
+    "applied": true,
+    "effective": true,
+    "evidence": "observed",
+    "trust": "rejected",
+    "trustError": "The client does not trust the proxy's certificate for firebaseinstallations.googleapis.com (OpenSSL Error([('SSL routines', '', 'tls alert certificate unknown')]))",
+    "apiEffective": false,
+    "apiNotTestedReason": "正式包不信任代理 CA；接口级指标如实 not_tested",
+    "captureOnly": true,
+    "proxy": {
+      "connections": 24,
+      "connectRequests": 25,
+      "httpRequests": 1,
+      "hosts": [],
+      "errors": 0,
+      "bytesDown": 0,
+      "bytesUp": 0,
+      "params": {
+        "tier": "decrypt"
+      },
+      "apiRequests": 1,
+      "apiErrors": 0
+    },
+    "restored": {
+      "deviceProxy": true,
+      "reverse": true,
+      "proxyProcess": true
+    },
+    "har": {
+      "enabled": true,
+      "status": "partial",
+      "path": "network/app.har",
+      "entriesPath": "network/app.har.entries.jsonl",
+      "entries": 1,
+      "sizeBytes": 1341,
+      "bodyMode": "metadata",
+      "redacted": true,
+      "truncated": false,
+      "truncatedReason": null,
+      "droppedEntries": 0,
+      "skippedEntries": 0,
+      "writerErrors": 0,
+      "httpsCoverage": "none",
+      "notTestedReason": "HTTPS 未解密：真机验收未安装 CA；HAR 仅包含真实明文 HTTP 请求"
+    },
+    "source": "mitmproxy",
+    "notTestedReason": null,
+    "hint": "如需 HTTPS 请求/响应，使用信任代理 CA 的 debug 包或可写 system 分区设备"
+  },
+  "verification": {
+    "certInstalled": false,
+    "passed": true,
+    "checks": {
+      "plainHARExists": true,
+      "plainHARHas200": true,
+      "plainHARNoConnect": true,
+      "plainHARSecretRedacted": true,
+      "plainHARSummaryEnabled": true,
+      "plainHARStatusHonest": true,
+      "plainCoverageHonest": true,
+      "plainDoctorClean": true,
+      "plainReverseRemoved": true,
+      "rejectedHARHonest": true,
+      "rejectedNoEmptyHAR": true,
+      "rejectedNoConnect": true,
+      "rejectedSecretRedacted": true,
+      "rejectedHttpsCoverageHonest": true,
+      "rejectedTrustOrExplanation": true,
+      "rejectedApiStillNotEffective": true,
+      "rejectedDoctorClean": true
+    },
+    "plainHttp": {
+      "browserLaunch": {
+        "method": "curl",
+        "returncode": 0,
+        "stdout": "200"
+      },
+      "harFile": {
+        "exists": true,
+        "path": "D:\\workspace\\claudecode-test\\moblie-xn\\.scratch\\app-capture\\verification\\acceptance-20261107-162509\\network-plain\\app.har",
+        "sizeBytes": 1341,
+        "version": "1.2",
+        "entries": 1,
+        "methods": [
+          "GET"
+        ],
+        "hasConnectEntry": false,
+        "secretPresent": false,
+        "tokenRedacted": true,
+        "redactedMarkerPresent": true,
+        "statuses": [
+          200
+        ]
+      },
+      "proxyEvents": {
+        "params": 1,
+        "client_connected": 2,
+        "client_disconnected": 2,
+        "http_request": 1,
+        "server_connect": 1,
+        "server_connected": 1,
+        "api_request": 1,
+        "server_disconnected": 1
+      },
+      "doctor": {
+        "proxy": ":0",
+        "reverse": [],
+        "staleProxy": false,
+        "staleReverse": false,
+        "cleaned": false,
+        "proxyClean": true,
+        "reverseClean": true
+      }
+    },
+    "certRejection": {
+      "trust": "rejected",
+      "apiEffective": false,
+      "harFile": {
+        "exists": false
+      },
+      "proxyEvents": {
+        "params": 1,
+        "client_connected": 26,
+        "client_disconnected": 12,
+        "http_connect": 25,
+        "trust_probe": 1,
+        "tcp_start": 24,
+        "server_connect": 24,
+        "server_connected": 24,
+        "tcp_message": 247,
+        "tcp_end": 10,
+        "server_disconnected": 10
+      },
+      "doctor": {
+        "proxy": ":0",
+        "reverse": [],
+        "staleProxy": false,
+        "staleReverse": false,
+        "cleaned": false,
+        "proxyClean": true,
+        "reverseClean": true
+      }
+    },
+    "final": {
+      "serial": "749622c9",
+      "proxy": ":0",
+      "reverse": "",
+      "doctor": {
+        "proxy": ":0",
+        "reverse": [],
+        "staleProxy": false,
+        "staleReverse": false,
+        "cleaned": false,
+        "proxyClean": true,
+        "reverseClean": true
+      }
+    }
+  },
+  "har": {
+    "enabled": true,
+    "status": "partial",
+    "path": "network/app.har",
+    "entriesPath": "network/app.har.entries.jsonl",
+    "entries": 1,
+    "sizeBytes": 1341,
+    "bodyMode": "metadata",
+    "redacted": true,
+    "truncated": false,
+    "truncatedReason": null,
+    "droppedEntries": 0,
+    "skippedEntries": 0,
+    "writerErrors": 0,
+    "httpsCoverage": "none",
+    "notTestedReason": "HTTPS 未解密：真机验收未安装 CA；HAR 仅包含真实明文 HTTP 请求"
+  }
+}

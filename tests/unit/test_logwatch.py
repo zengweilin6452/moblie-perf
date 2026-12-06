@@ -9,14 +9,21 @@ import time
 import pytest
 
 from mobile_perf.logwatch import (
+    KIND_INPUT_DISPATCH_TIMEOUT,
     LogcatParser,
     LogWatch,
     aggregate_rows,
     convert_ts,
     count_events,
     filter_by_packages,
+    match_app_log_line,
     merge_duplicates,
 )
+
+
+def _stub_spawn(lines):
+    """返回一个只吐出给定行的假 logcat 进程。"""
+    return lambda args: FakeLogcatProcess(list(lines))
 
 
 def _main_line(epoch: float, pid: int, level: str, tag: str, msg: str) -> str:
@@ -380,3 +387,114 @@ class TestCountEvents:
         assert by_key["app_crash_count"]["sample_count"] == 1
         assert by_key["app_crash_count"]["source"] == "pc_supplement"
         assert by_key["app_crash_count"]["unit"] == "次"
+
+
+class TestInputDispatchTimeout:
+    """输入分发超时必须独立成事件，不能被静默丢弃。"""
+
+    def _line(self, tag: str, message: str, pid: int = 4321) -> str:
+        return f" 1700000000.123 {pid} {pid} E {tag}: {message}\n"
+
+    def test_input_dispatch_timeout_is_emitted_as_its_own_kind(self):
+        parser = LogcatParser()
+        line = self._line(
+            "ActivityManager",
+            "Input dispatching timed out (Waiting to send key event because the focused "
+            "window has not finished processing all of the input events)",
+        )
+
+        events = parser.feed(line)
+
+        assert [event["kind"] for event in events] == [KIND_INPUT_DISPATCH_TIMEOUT]
+        assert events[0]["package"] is None
+        assert events[0]["pid"] == 4321
+
+    def test_input_dispatch_timeout_is_case_insensitive(self):
+        parser = LogcatParser()
+
+        events = parser.feed(self._line("InputDispatcher", "input DISPATCHING timed out"))
+
+        assert [event["kind"] for event in events] == [KIND_INPUT_DISPATCH_TIMEOUT]
+
+    def test_package_taken_from_anr_clause(self):
+        parser = LogcatParser()
+
+        events = parser.feed(
+            self._line("ActivityManager", "ANR in com.byd.app.mvp (Input dispatching timed out)")
+        )
+
+        kinds = [event["kind"] for event in events]
+        assert KIND_INPUT_DISPATCH_TIMEOUT in kinds
+        assert "anr" in kinds
+        timeout = next(event for event in events if event["kind"] == KIND_INPUT_DISPATCH_TIMEOUT)
+        assert timeout["package"] == "com.byd.app.mvp"
+
+    def test_package_taken_from_window_token(self):
+        parser = LogcatParser()
+
+        events = parser.feed(
+            self._line(
+                "InputDispatcher",
+                "Input dispatching timed out to Window{a1b2c3 u0 com.byd.app.mvp/"
+                "com.byd.salessuite.MainActivity}",
+            )
+        )
+
+        assert events[0]["package"] == "com.byd.app.mvp"
+
+    def test_input_dispatch_timeout_is_not_counted_as_anr(self):
+        events = [
+            {
+                "kind": KIND_INPUT_DISPATCH_TIMEOUT,
+                "detail": {"package": "com.byd.app.mvp"},
+            }
+        ]
+
+        counts = count_events(events, "com.byd.app.mvp")
+
+        assert counts == {"crash": 0, "anr": 0, "unattributed": 0}
+
+
+class TestAppLogSink:
+    def test_match_by_tag(self):
+        line = " 1700000000.123 1 1 I flutter: hello\n"
+
+        assert match_app_log_line(line, tags=("flutter",)) is True
+        assert match_app_log_line(line, tags=("other",)) is False
+
+    def test_match_by_keyword_is_case_insensitive(self):
+        line = " 1700000000.123 1 1 D Dio: 🚀 Dio 请求开始\n"
+
+        assert match_app_log_line(line, keywords=("dio 请求开始",)) is True
+
+    def test_non_log_line_never_matches(self):
+        assert match_app_log_line("--------- beginning of main\n", tags=("flutter",)) is False
+
+    def test_watcher_writes_matching_lines_to_app_log_path(self, tmp_path):
+        path = tmp_path / "app" / "app.log"
+        lines = [
+            " 1700000000.100 1 1 I flutter: 命中行\n",
+            " 1700000000.200 1 1 I other: 未命中行\n",
+        ]
+        watcher = LogWatch(
+            adb_path="adb",
+            serial="serial",
+            spawn=_stub_spawn(lines),
+            app_log_tags=("flutter",),
+            app_log_path=path,
+        )
+        watcher.start()
+
+        events = watcher.stop()
+
+        assert events == []
+        assert watcher.app_log_lines == 1
+        assert path.read_text(encoding="utf-8") == lines[0]
+
+    def test_watcher_without_sink_keeps_app_log_lines_zero(self, tmp_path):
+        watcher = LogWatch(adb_path="adb", serial="serial", spawn=_stub_spawn(["x\n"]))
+        watcher.start()
+
+        watcher.stop()
+
+        assert watcher.app_log_lines == 0

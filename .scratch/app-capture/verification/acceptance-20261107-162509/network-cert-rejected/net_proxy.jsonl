@@ -1,0 +1,404 @@
+{"t": 1794039915.827828, "ev": "params", "latencyMs": 0.0, "downKbps": 0.0, "upKbps": 0.0, "lossPct": 0.0, "lossMode": "none", "tier": "decrypt", "harEnabled": true}
+{"t": 1794039915.950321, "ev": "client_connected", "cid": "41715a33-3cd1-4e8f-8228-f0f67f171c79"}
+{"t": 1794039915.95189, "ev": "client_disconnected", "cid": "41715a33-3cd1-4e8f-8228-f0f67f171c79", "error": "None"}
+{"t": 1794039916.749388, "ev": "client_connected", "cid": "ec0f58cc-1063-43f4-ab12-c31a587dacc4"}
+{"t": 1794039916.752389, "ev": "http_connect", "cid": "ec0f58cc-1063-43f4-ab12-c31a587dacc4", "host": "firebaseinstallations.googleapis.com", "port": 443}
+{"t": 1794039916.772929, "ev": "trust_probe", "ok": false, "error": "The client does not trust the proxy's certificate for firebaseinstallations.googleapis.com (OpenSSL Error([('SSL routines', '', 'tls alert certificate unknown')]))", "host": "firebaseinstallations.googleapis.com", "certRejected": true}
+{"t": 1794039916.773929, "ev": "client_disconnected", "cid": "ec0f58cc-1063-43f4-ab12-c31a587dacc4", "error": "The client does not trust the proxy's certificate for firebaseinstallations.googleapis.com (OpenSSL Error([('SSL routines', '', 'tls alert certificate unknown')]))"}
+{"t": 1794039917.022929, "ev": "client_connected", "cid": "7af118fc-a70e-4f83-93c6-fd599d25e83c"}
+{"t": 1794039917.023934, "ev": "http_connect", "cid": "7af118fc-a70e-4f83-93c6-fd599d25e83c", "host": "update.googleapis.com", "port": 443}
+{"t": 1794039917.02783, "ev": "tcp_start", "fid": "6fe0753e-bf3b-4452-aa99-7488c280708d", "cid": "7af118fc-a70e-4f83-93c6-fd599d25e83c", "host": "update.googleapis.com", "port": 443}
+{"t": 1794039917.028828, "ev": "server_connect", "cid": "7af118fc-a70e-4f83-93c6-fd599d25e83c", "host": "update.googleapis.com", "port": 443}
+{"t": 1794039917.083643, "ev": "server_connected", "cid": "7af118fc-a70e-4f83-93c6-fd599d25e83c"}
+{"t": 1794039917.086198, "ev": "tcp_message", "fid": "6fe0753e-bf3b-4452-aa99-7488c280708d", "cid": "7af118fc-a70e-4f83-93c6-fd599d25e83c", "from_client": true, "size": 517}
+{"t": 1794039917.182197, "ev": "tcp_message", "fid": "6fe0753e-bf3b-4452-aa99-7488c280708d", "cid": "7af118fc-a70e-4f83-93c6-fd599d25e83c", "from_client": false, "size": 1412}
+{"t": 1794039917.183197, "ev": "tcp_message", "fid": "6fe0753e-bf3b-4452-aa99-7488c280708d", "cid": "7af118fc-a70e-4f83-93c6-fd599d25e83c", "from_client": false, "size": 1764}
+{"t": 1794039917.20122, "ev": "tcp_message", "fid": "6fe0753e-bf3b-4452-aa99-7488c280708d", "cid": "7af118fc-a70e-4f83-93c6-fd599d25e83c", "from_client": true, "size": 80}
+{"t": 1794039917.204041, "ev": "tcp_message", "fid": "6fe0753e-bf3b-4452-aa99-7488c280708d", "cid": "7af118fc-a70e-4f83-93c6-fd599d25e83c", "from_client": true, "size": 1739}
+{"t": 1794039917.499892, "ev": "tcp_message", "fid": "6fe0753e-bf3b-4452-aa99-7488c280708d", "cid": "7af118fc-a70e-4f83-93c6-fd599d25e83c", "from_client": false, "size": 1412}
+{"t": 1794039917.500892, "ev": "tcp_message", "fid": "6fe0753e-bf3b-4452-aa99-7488c280708d", "cid": "7af118fc-a70e-4f83-93c6-fd599d25e83c", "from_client": false, "size": 252}
+{"t": 1794039917.506284, "ev": "tcp_message", "fid": "6fe0753e-bf3b-4452-aa99-7488c280708d", "cid": "7af118fc-a70e-4f83-93c6-fd599d25e83c", "from_client": false, "size": 385}
+{"t": 1794039917.508283, "ev": "tcp_message", "fid": "6fe0753e-bf3b-4452-aa99-7488c280708d", "cid": "7af118fc-a70e-4f83-93c6-fd599d25e83c", "from_client": false, "size": 27}
+{"t": 1794039917.637808, "ev": "client_connected", "cid": "fb22e8bd-c8d8-483f-b9f9-491c15189dc3"}
+{"t": 1794039917.639977, "ev": "client_connected", "cid": "34b5d5af-07ca-4574-9dd7-6d4ab1d9a2d3"}
+{"t": 1794039917.639977, "ev": "client_connected", "cid": "33eb4ead-85b2-4337-b23b-a7ddf417e534"}
+{"t": 1794039917.642979, "ev": "client_connected", "cid": "c0dc3e6c-0a6f-4bde-981e-21c487ee8f51"}
+{"t": 1794039917.643978, "ev": "client_connected", "cid": "7f9b94e0-0738-4851-928e-468983958f80"}
+{"t": 1794039917.646164, "ev": "http_connect", "cid": "33eb4ead-85b2-4337-b23b-a7ddf417e534", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039917.647163, "ev": "http_connect", "cid": "fb22e8bd-c8d8-483f-b9f9-491c15189dc3", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039917.648161, "ev": "http_connect", "cid": "34b5d5af-07ca-4574-9dd7-6d4ab1d9a2d3", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039917.649162, "ev": "client_connected", "cid": "6f404f11-5160-4d89-9f99-85484fd09c2b"}
+{"t": 1794039917.651163, "ev": "http_connect", "cid": "c0dc3e6c-0a6f-4bde-981e-21c487ee8f51", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039917.654163, "ev": "client_connected", "cid": "cd59578a-d5f7-49cc-b1fa-7de4cd93004c"}
+{"t": 1794039917.655668, "ev": "client_connected", "cid": "23224859-379a-438c-88a5-f2c32dff1ee6"}
+{"t": 1794039917.656675, "ev": "http_connect", "cid": "6f404f11-5160-4d89-9f99-85484fd09c2b", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039917.65968, "ev": "client_connected", "cid": "c36de8d5-e9d8-4540-a265-08ec474ea3c8"}
+{"t": 1794039917.661678, "ev": "http_connect", "cid": "cd59578a-d5f7-49cc-b1fa-7de4cd93004c", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039917.661678, "ev": "http_connect", "cid": "7f9b94e0-0738-4851-928e-468983958f80", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039917.665181, "ev": "client_connected", "cid": "e1b598cd-be9b-4ac2-9cc1-0de6f2425916"}
+{"t": 1794039917.666185, "ev": "http_connect", "cid": "23224859-379a-438c-88a5-f2c32dff1ee6", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039917.667189, "ev": "client_connected", "cid": "c828a437-f726-4463-8554-12f894ea2af1"}
+{"t": 1794039917.668191, "ev": "http_connect", "cid": "c36de8d5-e9d8-4540-a265-08ec474ea3c8", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039917.671194, "ev": "tcp_start", "fid": "348bb86e-0939-45f5-b9ca-c5bf7c4c2244", "cid": "34b5d5af-07ca-4574-9dd7-6d4ab1d9a2d3", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039917.671194, "ev": "tcp_start", "fid": "a4a645bc-1394-466b-a039-f2d5a9b8ca93", "cid": "33eb4ead-85b2-4337-b23b-a7ddf417e534", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039917.672191, "ev": "tcp_start", "fid": "fd48cdeb-ae16-438d-a7e1-295aec023571", "cid": "fb22e8bd-c8d8-483f-b9f9-491c15189dc3", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039917.672191, "ev": "tcp_start", "fid": "2fa08ad0-de06-4b47-89f9-5e1d9817fc9d", "cid": "c0dc3e6c-0a6f-4bde-981e-21c487ee8f51", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039917.673695, "ev": "client_connected", "cid": "58e4daee-da6b-46ce-a9be-ace37d6d84f4"}
+{"t": 1794039917.675652, "ev": "http_connect", "cid": "e1b598cd-be9b-4ac2-9cc1-0de6f2425916", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039917.676657, "ev": "server_connect", "cid": "34b5d5af-07ca-4574-9dd7-6d4ab1d9a2d3", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039917.676657, "ev": "server_connect", "cid": "33eb4ead-85b2-4337-b23b-a7ddf417e534", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039917.679166, "ev": "server_connect", "cid": "fb22e8bd-c8d8-483f-b9f9-491c15189dc3", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039917.680165, "ev": "server_connect", "cid": "c0dc3e6c-0a6f-4bde-981e-21c487ee8f51", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039917.681165, "ev": "client_connected", "cid": "0087d5e2-4a74-4045-b2ef-42fa77ffe6dd"}
+{"t": 1794039917.682166, "ev": "http_connect", "cid": "c828a437-f726-4463-8554-12f894ea2af1", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039917.683166, "ev": "tcp_start", "fid": "f03ee11b-8f3c-41dc-9815-492d5e38d2a0", "cid": "6f404f11-5160-4d89-9f99-85484fd09c2b", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039917.685678, "ev": "client_connected", "cid": "dc7b810b-4827-4e4b-83c2-de10f7a999d8"}
+{"t": 1794039917.687204, "ev": "http_connect", "cid": "58e4daee-da6b-46ce-a9be-ace37d6d84f4", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039917.688211, "ev": "server_connect", "cid": "6f404f11-5160-4d89-9f99-85484fd09c2b", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039917.69021, "ev": "tcp_start", "fid": "fd30d43b-680f-47ff-bff4-53bd43b3f2c6", "cid": "cd59578a-d5f7-49cc-b1fa-7de4cd93004c", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039917.691212, "ev": "tcp_start", "fid": "5abd733c-9515-4c1d-aca6-adbdbdf0ee26", "cid": "7f9b94e0-0738-4851-928e-468983958f80", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039917.692719, "ev": "client_connected", "cid": "641beb3c-8e5f-41a6-b333-26457a09aa13"}
+{"t": 1794039917.695234, "ev": "http_connect", "cid": "0087d5e2-4a74-4045-b2ef-42fa77ffe6dd", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039917.695234, "ev": "server_connect", "cid": "cd59578a-d5f7-49cc-b1fa-7de4cd93004c", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039917.698244, "ev": "server_connect", "cid": "7f9b94e0-0738-4851-928e-468983958f80", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039917.699242, "ev": "tcp_start", "fid": "85c5b638-fe91-4bc3-b82c-3d8693e1cf69", "cid": "23224859-379a-438c-88a5-f2c32dff1ee6", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039917.702462, "ev": "http_connect", "cid": "dc7b810b-4827-4e4b-83c2-de10f7a999d8", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039917.703471, "ev": "server_connect", "cid": "23224859-379a-438c-88a5-f2c32dff1ee6", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039917.703471, "ev": "tcp_start", "fid": "71594045-ff4a-4d3b-b186-5ae1e6c61d98", "cid": "c36de8d5-e9d8-4540-a265-08ec474ea3c8", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039917.706984, "ev": "http_connect", "cid": "641beb3c-8e5f-41a6-b333-26457a09aa13", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039917.706984, "ev": "server_connect", "cid": "c36de8d5-e9d8-4540-a265-08ec474ea3c8", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039917.707985, "ev": "tcp_start", "fid": "44168336-45c2-42aa-8400-63528850d3e2", "cid": "e1b598cd-be9b-4ac2-9cc1-0de6f2425916", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039917.709013, "ev": "server_connect", "cid": "e1b598cd-be9b-4ac2-9cc1-0de6f2425916", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039917.710021, "ev": "tcp_start", "fid": "865c87fb-bbc1-4f4f-8fac-907100908845", "cid": "c828a437-f726-4463-8554-12f894ea2af1", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039917.712879, "ev": "server_connect", "cid": "c828a437-f726-4463-8554-12f894ea2af1", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039917.714229, "ev": "tcp_start", "fid": "6738131d-51dd-4dc9-b6c7-644c8706dea4", "cid": "58e4daee-da6b-46ce-a9be-ace37d6d84f4", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039917.714229, "ev": "server_connect", "cid": "58e4daee-da6b-46ce-a9be-ace37d6d84f4", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039917.717355, "ev": "tcp_start", "fid": "95dc64e7-c5c3-4d07-bc53-dcc4a20573e3", "cid": "0087d5e2-4a74-4045-b2ef-42fa77ffe6dd", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039917.717355, "ev": "tcp_start", "fid": "badf817d-8f11-4fad-8d08-22f1fae039f0", "cid": "dc7b810b-4827-4e4b-83c2-de10f7a999d8", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039917.718357, "ev": "server_connect", "cid": "0087d5e2-4a74-4045-b2ef-42fa77ffe6dd", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039917.720356, "ev": "server_connect", "cid": "dc7b810b-4827-4e4b-83c2-de10f7a999d8", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039917.721354, "ev": "tcp_start", "fid": "1ece4591-1540-4e59-8f63-693effb19f47", "cid": "641beb3c-8e5f-41a6-b333-26457a09aa13", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039917.722353, "ev": "server_connect", "cid": "641beb3c-8e5f-41a6-b333-26457a09aa13", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039917.905673, "ev": "server_connected", "cid": "6f404f11-5160-4d89-9f99-85484fd09c2b"}
+{"t": 1794039917.908686, "ev": "tcp_message", "fid": "f03ee11b-8f3c-41dc-9815-492d5e38d2a0", "cid": "6f404f11-5160-4d89-9f99-85484fd09c2b", "from_client": true, "size": 517}
+{"t": 1794039917.911682, "ev": "server_connected", "cid": "34b5d5af-07ca-4574-9dd7-6d4ab1d9a2d3"}
+{"t": 1794039917.913677, "ev": "tcp_message", "fid": "348bb86e-0939-45f5-b9ca-c5bf7c4c2244", "cid": "34b5d5af-07ca-4574-9dd7-6d4ab1d9a2d3", "from_client": true, "size": 517}
+{"t": 1794039917.915184, "ev": "server_connected", "cid": "c36de8d5-e9d8-4540-a265-08ec474ea3c8"}
+{"t": 1794039917.916192, "ev": "tcp_message", "fid": "71594045-ff4a-4d3b-b186-5ae1e6c61d98", "cid": "c36de8d5-e9d8-4540-a265-08ec474ea3c8", "from_client": true, "size": 517}
+{"t": 1794039917.91819, "ev": "server_connected", "cid": "7f9b94e0-0738-4851-928e-468983958f80"}
+{"t": 1794039917.919189, "ev": "tcp_message", "fid": "5abd733c-9515-4c1d-aca6-adbdbdf0ee26", "cid": "7f9b94e0-0738-4851-928e-468983958f80", "from_client": true, "size": 517}
+{"t": 1794039917.919189, "ev": "server_connected", "cid": "fb22e8bd-c8d8-483f-b9f9-491c15189dc3"}
+{"t": 1794039917.921188, "ev": "tcp_message", "fid": "fd48cdeb-ae16-438d-a7e1-295aec023571", "cid": "fb22e8bd-c8d8-483f-b9f9-491c15189dc3", "from_client": true, "size": 517}
+{"t": 1794039917.922188, "ev": "server_connected", "cid": "23224859-379a-438c-88a5-f2c32dff1ee6"}
+{"t": 1794039917.922188, "ev": "tcp_message", "fid": "85c5b638-fe91-4bc3-b82c-3d8693e1cf69", "cid": "23224859-379a-438c-88a5-f2c32dff1ee6", "from_client": true, "size": 517}
+{"t": 1794039917.925193, "ev": "server_connected", "cid": "e1b598cd-be9b-4ac2-9cc1-0de6f2425916"}
+{"t": 1794039917.926301, "ev": "tcp_message", "fid": "44168336-45c2-42aa-8400-63528850d3e2", "cid": "e1b598cd-be9b-4ac2-9cc1-0de6f2425916", "from_client": true, "size": 517}
+{"t": 1794039917.931298, "ev": "server_connected", "cid": "641beb3c-8e5f-41a6-b333-26457a09aa13"}
+{"t": 1794039917.931298, "ev": "tcp_message", "fid": "1ece4591-1540-4e59-8f63-693effb19f47", "cid": "641beb3c-8e5f-41a6-b333-26457a09aa13", "from_client": true, "size": 517}
+{"t": 1794039917.938829, "ev": "server_connected", "cid": "0087d5e2-4a74-4045-b2ef-42fa77ffe6dd"}
+{"t": 1794039917.939353, "ev": "tcp_message", "fid": "95dc64e7-c5c3-4d07-bc53-dcc4a20573e3", "cid": "0087d5e2-4a74-4045-b2ef-42fa77ffe6dd", "from_client": true, "size": 517}
+{"t": 1794039918.113802, "ev": "server_connected", "cid": "c0dc3e6c-0a6f-4bde-981e-21c487ee8f51"}
+{"t": 1794039918.116312, "ev": "tcp_message", "fid": "2fa08ad0-de06-4b47-89f9-5e1d9817fc9d", "cid": "c0dc3e6c-0a6f-4bde-981e-21c487ee8f51", "from_client": true, "size": 517}
+{"t": 1794039918.118318, "ev": "server_connected", "cid": "cd59578a-d5f7-49cc-b1fa-7de4cd93004c"}
+{"t": 1794039918.118318, "ev": "tcp_message", "fid": "fd30d43b-680f-47ff-bff4-53bd43b3f2c6", "cid": "cd59578a-d5f7-49cc-b1fa-7de4cd93004c", "from_client": true, "size": 517}
+{"t": 1794039918.122326, "ev": "server_connected", "cid": "33eb4ead-85b2-4337-b23b-a7ddf417e534"}
+{"t": 1794039918.122326, "ev": "tcp_message", "fid": "a4a645bc-1394-466b-a039-f2d5a9b8ca93", "cid": "33eb4ead-85b2-4337-b23b-a7ddf417e534", "from_client": true, "size": 517}
+{"t": 1794039918.131394, "ev": "tcp_message", "fid": "71594045-ff4a-4d3b-b186-5ae1e6c61d98", "cid": "c36de8d5-e9d8-4540-a265-08ec474ea3c8", "from_client": false, "size": 1452}
+{"t": 1794039918.133395, "ev": "server_connected", "cid": "58e4daee-da6b-46ce-a9be-ace37d6d84f4"}
+{"t": 1794039918.133395, "ev": "tcp_message", "fid": "6738131d-51dd-4dc9-b6c7-644c8706dea4", "cid": "58e4daee-da6b-46ce-a9be-ace37d6d84f4", "from_client": true, "size": 517}
+{"t": 1794039918.135921, "ev": "server_connected", "cid": "dc7b810b-4827-4e4b-83c2-de10f7a999d8"}
+{"t": 1794039918.135921, "ev": "tcp_message", "fid": "badf817d-8f11-4fad-8d08-22f1fae039f0", "cid": "dc7b810b-4827-4e4b-83c2-de10f7a999d8", "from_client": true, "size": 517}
+{"t": 1794039918.137924, "ev": "tcp_message", "fid": "71594045-ff4a-4d3b-b186-5ae1e6c61d98", "cid": "c36de8d5-e9d8-4540-a265-08ec474ea3c8", "from_client": false, "size": 1452}
+{"t": 1794039918.140968, "ev": "tcp_message", "fid": "44168336-45c2-42aa-8400-63528850d3e2", "cid": "e1b598cd-be9b-4ac2-9cc1-0de6f2425916", "from_client": false, "size": 2904}
+{"t": 1794039918.144968, "ev": "tcp_message", "fid": "5abd733c-9515-4c1d-aca6-adbdbdf0ee26", "cid": "7f9b94e0-0738-4851-928e-468983958f80", "from_client": false, "size": 1452}
+{"t": 1794039918.146013, "ev": "tcp_message", "fid": "5abd733c-9515-4c1d-aca6-adbdbdf0ee26", "cid": "7f9b94e0-0738-4851-928e-468983958f80", "from_client": false, "size": 2904}
+{"t": 1794039918.148014, "ev": "tcp_message", "fid": "5abd733c-9515-4c1d-aca6-adbdbdf0ee26", "cid": "7f9b94e0-0738-4851-928e-468983958f80", "from_client": false, "size": 33}
+{"t": 1794039918.148014, "ev": "tcp_message", "fid": "71594045-ff4a-4d3b-b186-5ae1e6c61d98", "cid": "c36de8d5-e9d8-4540-a265-08ec474ea3c8", "from_client": false, "size": 1452}
+{"t": 1794039918.156041, "ev": "tcp_message", "fid": "85c5b638-fe91-4bc3-b82c-3d8693e1cf69", "cid": "23224859-379a-438c-88a5-f2c32dff1ee6", "from_client": false, "size": 1452}
+{"t": 1794039918.159041, "ev": "tcp_message", "fid": "1ece4591-1540-4e59-8f63-693effb19f47", "cid": "641beb3c-8e5f-41a6-b333-26457a09aa13", "from_client": false, "size": 1452}
+{"t": 1794039918.16004, "ev": "tcp_message", "fid": "1ece4591-1540-4e59-8f63-693effb19f47", "cid": "641beb3c-8e5f-41a6-b333-26457a09aa13", "from_client": false, "size": 2937}
+{"t": 1794039918.175055, "ev": "tcp_message", "fid": "95dc64e7-c5c3-4d07-bc53-dcc4a20573e3", "cid": "0087d5e2-4a74-4045-b2ef-42fa77ffe6dd", "from_client": false, "size": 1452}
+{"t": 1794039918.177063, "ev": "tcp_message", "fid": "95dc64e7-c5c3-4d07-bc53-dcc4a20573e3", "cid": "0087d5e2-4a74-4045-b2ef-42fa77ffe6dd", "from_client": false, "size": 1452}
+{"t": 1794039918.190085, "ev": "tcp_message", "fid": "1ece4591-1540-4e59-8f63-693effb19f47", "cid": "641beb3c-8e5f-41a6-b333-26457a09aa13", "from_client": true, "size": 64}
+{"t": 1794039918.190085, "ev": "tcp_message", "fid": "5abd733c-9515-4c1d-aca6-adbdbdf0ee26", "cid": "7f9b94e0-0738-4851-928e-468983958f80", "from_client": true, "size": 64}
+{"t": 1794039918.195038, "ev": "tcp_message", "fid": "1ece4591-1540-4e59-8f63-693effb19f47", "cid": "641beb3c-8e5f-41a6-b333-26457a09aa13", "from_client": true, "size": 46}
+{"t": 1794039918.197546, "ev": "tcp_message", "fid": "5abd733c-9515-4c1d-aca6-adbdbdf0ee26", "cid": "7f9b94e0-0738-4851-928e-468983958f80", "from_client": true, "size": 118}
+{"t": 1794039918.198547, "ev": "tcp_message", "fid": "1ece4591-1540-4e59-8f63-693effb19f47", "cid": "641beb3c-8e5f-41a6-b333-26457a09aa13", "from_client": true, "size": 72}
+{"t": 1794039918.198547, "ev": "tcp_message", "fid": "5abd733c-9515-4c1d-aca6-adbdbdf0ee26", "cid": "7f9b94e0-0738-4851-928e-468983958f80", "from_client": true, "size": 1351}
+{"t": 1794039918.199548, "ev": "tcp_message", "fid": "1ece4591-1540-4e59-8f63-693effb19f47", "cid": "641beb3c-8e5f-41a6-b333-26457a09aa13", "from_client": true, "size": 1387}
+{"t": 1794039918.334226, "ev": "tcp_message", "fid": "2fa08ad0-de06-4b47-89f9-5e1d9817fc9d", "cid": "c0dc3e6c-0a6f-4bde-981e-21c487ee8f51", "from_client": false, "size": 1452}
+{"t": 1794039918.346094, "ev": "tcp_message", "fid": "a4a645bc-1394-466b-a039-f2d5a9b8ca93", "cid": "33eb4ead-85b2-4337-b23b-a7ddf417e534", "from_client": false, "size": 1452}
+{"t": 1794039918.347095, "ev": "tcp_message", "fid": "a4a645bc-1394-466b-a039-f2d5a9b8ca93", "cid": "33eb4ead-85b2-4337-b23b-a7ddf417e534", "from_client": false, "size": 2937}
+{"t": 1794039918.353153, "ev": "tcp_message", "fid": "6738131d-51dd-4dc9-b6c7-644c8706dea4", "cid": "58e4daee-da6b-46ce-a9be-ace37d6d84f4", "from_client": false, "size": 1452}
+{"t": 1794039918.357422, "ev": "tcp_message", "fid": "6738131d-51dd-4dc9-b6c7-644c8706dea4", "cid": "58e4daee-da6b-46ce-a9be-ace37d6d84f4", "from_client": false, "size": 2937}
+{"t": 1794039918.360423, "ev": "tcp_message", "fid": "badf817d-8f11-4fad-8d08-22f1fae039f0", "cid": "dc7b810b-4827-4e4b-83c2-de10f7a999d8", "from_client": false, "size": 4389}
+{"t": 1794039918.365932, "ev": "tcp_message", "fid": "a4a645bc-1394-466b-a039-f2d5a9b8ca93", "cid": "33eb4ead-85b2-4337-b23b-a7ddf417e534", "from_client": true, "size": 64}
+{"t": 1794039918.373106, "ev": "tcp_message", "fid": "6738131d-51dd-4dc9-b6c7-644c8706dea4", "cid": "58e4daee-da6b-46ce-a9be-ace37d6d84f4", "from_client": true, "size": 64}
+{"t": 1794039918.375106, "ev": "tcp_message", "fid": "a4a645bc-1394-466b-a039-f2d5a9b8ca93", "cid": "33eb4ead-85b2-4337-b23b-a7ddf417e534", "from_client": true, "size": 118}
+{"t": 1794039918.376287, "ev": "tcp_message", "fid": "badf817d-8f11-4fad-8d08-22f1fae039f0", "cid": "dc7b810b-4827-4e4b-83c2-de10f7a999d8", "from_client": true, "size": 64}
+{"t": 1794039918.380798, "ev": "tcp_message", "fid": "a4a645bc-1394-466b-a039-f2d5a9b8ca93", "cid": "33eb4ead-85b2-4337-b23b-a7ddf417e534", "from_client": true, "size": 1358}
+{"t": 1794039918.381798, "ev": "tcp_message", "fid": "6738131d-51dd-4dc9-b6c7-644c8706dea4", "cid": "58e4daee-da6b-46ce-a9be-ace37d6d84f4", "from_client": true, "size": 83}
+{"t": 1794039918.386402, "ev": "tcp_message", "fid": "badf817d-8f11-4fad-8d08-22f1fae039f0", "cid": "dc7b810b-4827-4e4b-83c2-de10f7a999d8", "from_client": true, "size": 46}
+{"t": 1794039918.389911, "ev": "tcp_message", "fid": "1ece4591-1540-4e59-8f63-693effb19f47", "cid": "641beb3c-8e5f-41a6-b333-26457a09aa13", "from_client": true, "size": 182}
+{"t": 1794039918.391415, "ev": "tcp_message", "fid": "6738131d-51dd-4dc9-b6c7-644c8706dea4", "cid": "58e4daee-da6b-46ce-a9be-ace37d6d84f4", "from_client": true, "size": 59}
+{"t": 1794039918.392422, "ev": "tcp_message", "fid": "badf817d-8f11-4fad-8d08-22f1fae039f0", "cid": "dc7b810b-4827-4e4b-83c2-de10f7a999d8", "from_client": true, "size": 96}
+{"t": 1794039918.395453, "ev": "tcp_end", "fid": "6738131d-51dd-4dc9-b6c7-644c8706dea4", "cid": "58e4daee-da6b-46ce-a9be-ace37d6d84f4"}
+{"t": 1794039918.396457, "ev": "server_disconnected", "cid": "58e4daee-da6b-46ce-a9be-ace37d6d84f4"}
+{"t": 1794039918.397457, "ev": "tcp_end", "fid": "badf817d-8f11-4fad-8d08-22f1fae039f0", "cid": "dc7b810b-4827-4e4b-83c2-de10f7a999d8"}
+{"t": 1794039918.397457, "ev": "server_disconnected", "cid": "dc7b810b-4827-4e4b-83c2-de10f7a999d8"}
+{"t": 1794039918.398458, "ev": "tcp_message", "fid": "1ece4591-1540-4e59-8f63-693effb19f47", "cid": "641beb3c-8e5f-41a6-b333-26457a09aa13", "from_client": false, "size": 604}
+{"t": 1794039918.401456, "ev": "tcp_message", "fid": "5abd733c-9515-4c1d-aca6-adbdbdf0ee26", "cid": "7f9b94e0-0738-4851-928e-468983958f80", "from_client": false, "size": 604}
+{"t": 1794039918.402458, "ev": "client_disconnected", "cid": "58e4daee-da6b-46ce-a9be-ace37d6d84f4", "error": "None"}
+{"t": 1794039918.402458, "ev": "client_disconnected", "cid": "dc7b810b-4827-4e4b-83c2-de10f7a999d8", "error": "None"}
+{"t": 1794039918.405968, "ev": "tcp_message", "fid": "5abd733c-9515-4c1d-aca6-adbdbdf0ee26", "cid": "7f9b94e0-0738-4851-928e-468983958f80", "from_client": false, "size": 31}
+{"t": 1794039918.411968, "ev": "tcp_message", "fid": "1ece4591-1540-4e59-8f63-693effb19f47", "cid": "641beb3c-8e5f-41a6-b333-26457a09aa13", "from_client": true, "size": 31}
+{"t": 1794039918.415003, "ev": "tcp_message", "fid": "5abd733c-9515-4c1d-aca6-adbdbdf0ee26", "cid": "7f9b94e0-0738-4851-928e-468983958f80", "from_client": true, "size": 31}
+{"t": 1794039918.464077, "ev": "tcp_message", "fid": "44168336-45c2-42aa-8400-63528850d3e2", "cid": "e1b598cd-be9b-4ac2-9cc1-0de6f2425916", "from_client": false, "size": 1485}
+{"t": 1794039918.476199, "ev": "tcp_message", "fid": "85c5b638-fe91-4bc3-b82c-3d8693e1cf69", "cid": "23224859-379a-438c-88a5-f2c32dff1ee6", "from_client": false, "size": 2937}
+{"t": 1794039918.483522, "ev": "tcp_message", "fid": "44168336-45c2-42aa-8400-63528850d3e2", "cid": "e1b598cd-be9b-4ac2-9cc1-0de6f2425916", "from_client": true, "size": 64}
+{"t": 1794039918.490522, "ev": "tcp_message", "fid": "44168336-45c2-42aa-8400-63528850d3e2", "cid": "e1b598cd-be9b-4ac2-9cc1-0de6f2425916", "from_client": true, "size": 46}
+{"t": 1794039918.492026, "ev": "tcp_message", "fid": "85c5b638-fe91-4bc3-b82c-3d8693e1cf69", "cid": "23224859-379a-438c-88a5-f2c32dff1ee6", "from_client": true, "size": 64}
+{"t": 1794039918.49303, "ev": "tcp_message", "fid": "44168336-45c2-42aa-8400-63528850d3e2", "cid": "e1b598cd-be9b-4ac2-9cc1-0de6f2425916", "from_client": true, "size": 72}
+{"t": 1794039918.496332, "ev": "tcp_message", "fid": "44168336-45c2-42aa-8400-63528850d3e2", "cid": "e1b598cd-be9b-4ac2-9cc1-0de6f2425916", "from_client": true, "size": 1400}
+{"t": 1794039918.497333, "ev": "tcp_message", "fid": "85c5b638-fe91-4bc3-b82c-3d8693e1cf69", "cid": "23224859-379a-438c-88a5-f2c32dff1ee6", "from_client": true, "size": 118}
+{"t": 1794039918.498333, "ev": "tcp_message", "fid": "85c5b638-fe91-4bc3-b82c-3d8693e1cf69", "cid": "23224859-379a-438c-88a5-f2c32dff1ee6", "from_client": true, "size": 24}
+{"t": 1794039918.499333, "ev": "tcp_end", "fid": "85c5b638-fe91-4bc3-b82c-3d8693e1cf69", "cid": "23224859-379a-438c-88a5-f2c32dff1ee6"}
+{"t": 1794039918.50217, "ev": "server_disconnected", "cid": "23224859-379a-438c-88a5-f2c32dff1ee6"}
+{"t": 1794039918.50217, "ev": "tcp_message", "fid": "5abd733c-9515-4c1d-aca6-adbdbdf0ee26", "cid": "7f9b94e0-0738-4851-928e-468983958f80", "from_client": true, "size": 77}
+{"t": 1794039918.504174, "ev": "tcp_message", "fid": "95dc64e7-c5c3-4d07-bc53-dcc4a20573e3", "cid": "0087d5e2-4a74-4045-b2ef-42fa77ffe6dd", "from_client": false, "size": 1485}
+{"t": 1794039918.505132, "ev": "client_disconnected", "cid": "23224859-379a-438c-88a5-f2c32dff1ee6", "error": "None"}
+{"t": 1794039918.512179, "ev": "tcp_message", "fid": "95dc64e7-c5c3-4d07-bc53-dcc4a20573e3", "cid": "0087d5e2-4a74-4045-b2ef-42fa77ffe6dd", "from_client": true, "size": 64}
+{"t": 1794039918.515178, "ev": "tcp_message", "fid": "95dc64e7-c5c3-4d07-bc53-dcc4a20573e3", "cid": "0087d5e2-4a74-4045-b2ef-42fa77ffe6dd", "from_client": true, "size": 46}
+{"t": 1794039918.516265, "ev": "tcp_message", "fid": "95dc64e7-c5c3-4d07-bc53-dcc4a20573e3", "cid": "0087d5e2-4a74-4045-b2ef-42fa77ffe6dd", "from_client": true, "size": 72}
+{"t": 1794039918.517265, "ev": "tcp_message", "fid": "95dc64e7-c5c3-4d07-bc53-dcc4a20573e3", "cid": "0087d5e2-4a74-4045-b2ef-42fa77ffe6dd", "from_client": true, "size": 24}
+{"t": 1794039918.520496, "ev": "tcp_message", "fid": "1ece4591-1540-4e59-8f63-693effb19f47", "cid": "641beb3c-8e5f-41a6-b333-26457a09aa13", "from_client": true, "size": 73}
+{"t": 1794039918.521503, "ev": "tcp_end", "fid": "95dc64e7-c5c3-4d07-bc53-dcc4a20573e3", "cid": "0087d5e2-4a74-4045-b2ef-42fa77ffe6dd"}
+{"t": 1794039918.522507, "ev": "server_disconnected", "cid": "0087d5e2-4a74-4045-b2ef-42fa77ffe6dd"}
+{"t": 1794039918.523503, "ev": "client_disconnected", "cid": "0087d5e2-4a74-4045-b2ef-42fa77ffe6dd", "error": "None"}
+{"t": 1794039918.590053, "ev": "tcp_message", "fid": "2fa08ad0-de06-4b47-89f9-5e1d9817fc9d", "cid": "c0dc3e6c-0a6f-4bde-981e-21c487ee8f51", "from_client": false, "size": 2937}
+{"t": 1794039918.591055, "ev": "tcp_message", "fid": "fd30d43b-680f-47ff-bff4-53bd43b3f2c6", "cid": "cd59578a-d5f7-49cc-b1fa-7de4cd93004c", "from_client": false, "size": 1452}
+{"t": 1794039918.606119, "ev": "tcp_message", "fid": "2fa08ad0-de06-4b47-89f9-5e1d9817fc9d", "cid": "c0dc3e6c-0a6f-4bde-981e-21c487ee8f51", "from_client": true, "size": 64}
+{"t": 1794039918.612285, "ev": "tcp_message", "fid": "2fa08ad0-de06-4b47-89f9-5e1d9817fc9d", "cid": "c0dc3e6c-0a6f-4bde-981e-21c487ee8f51", "from_client": true, "size": 46}
+{"t": 1794039918.613286, "ev": "tcp_message", "fid": "2fa08ad0-de06-4b47-89f9-5e1d9817fc9d", "cid": "c0dc3e6c-0a6f-4bde-981e-21c487ee8f51", "from_client": true, "size": 72}
+{"t": 1794039918.613286, "ev": "tcp_message", "fid": "2fa08ad0-de06-4b47-89f9-5e1d9817fc9d", "cid": "c0dc3e6c-0a6f-4bde-981e-21c487ee8f51", "from_client": true, "size": 1369}
+{"t": 1794039918.699083, "ev": "tcp_message", "fid": "5abd733c-9515-4c1d-aca6-adbdbdf0ee26", "cid": "7f9b94e0-0738-4851-928e-468983958f80", "from_client": false, "size": 1452}
+{"t": 1794039918.705587, "ev": "tcp_message", "fid": "5abd733c-9515-4c1d-aca6-adbdbdf0ee26", "cid": "7f9b94e0-0738-4851-928e-468983958f80", "from_client": false, "size": 1452}
+{"t": 1794039918.711589, "ev": "tcp_message", "fid": "5abd733c-9515-4c1d-aca6-adbdbdf0ee26", "cid": "7f9b94e0-0738-4851-928e-468983958f80", "from_client": false, "size": 306}
+{"t": 1794039918.793936, "ev": "tcp_message", "fid": "2fa08ad0-de06-4b47-89f9-5e1d9817fc9d", "cid": "c0dc3e6c-0a6f-4bde-981e-21c487ee8f51", "from_client": true, "size": 1283}
+{"t": 1794039918.79745, "ev": "client_connected", "cid": "15cd9b50-3c07-4e65-8496-2fbc50035add"}
+{"t": 1794039918.79845, "ev": "http_connect", "cid": "15cd9b50-3c07-4e65-8496-2fbc50035add", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039918.800449, "ev": "client_connected", "cid": "168dd7e0-cf1c-4f24-bc10-bb03a16a1b26"}
+{"t": 1794039918.801449, "ev": "http_connect", "cid": "168dd7e0-cf1c-4f24-bc10-bb03a16a1b26", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039918.805958, "ev": "tcp_start", "fid": "a7a6bfa9-2d52-4544-abe4-0bf1f1b98588", "cid": "15cd9b50-3c07-4e65-8496-2fbc50035add", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039918.805958, "ev": "server_connect", "cid": "15cd9b50-3c07-4e65-8496-2fbc50035add", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039918.808484, "ev": "tcp_start", "fid": "98e8a02d-50e4-4300-8bd8-db3987adc573", "cid": "168dd7e0-cf1c-4f24-bc10-bb03a16a1b26", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039918.811002, "ev": "server_connect", "cid": "168dd7e0-cf1c-4f24-bc10-bb03a16a1b26", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039918.812001, "ev": "tcp_message", "fid": "2fa08ad0-de06-4b47-89f9-5e1d9817fc9d", "cid": "c0dc3e6c-0a6f-4bde-981e-21c487ee8f51", "from_client": false, "size": 271}
+{"t": 1794039918.813002, "ev": "tcp_message", "fid": "2fa08ad0-de06-4b47-89f9-5e1d9817fc9d", "cid": "c0dc3e6c-0a6f-4bde-981e-21c487ee8f51", "from_client": false, "size": 333}
+{"t": 1794039918.815001, "ev": "tcp_message", "fid": "2fa08ad0-de06-4b47-89f9-5e1d9817fc9d", "cid": "c0dc3e6c-0a6f-4bde-981e-21c487ee8f51", "from_client": false, "size": 31}
+{"t": 1794039918.83506, "ev": "tcp_message", "fid": "5abd733c-9515-4c1d-aca6-adbdbdf0ee26", "cid": "7f9b94e0-0738-4851-928e-468983958f80", "from_client": false, "size": 802}
+{"t": 1794039918.838606, "ev": "tcp_message", "fid": "5abd733c-9515-4c1d-aca6-adbdbdf0ee26", "cid": "7f9b94e0-0738-4851-928e-468983958f80", "from_client": false, "size": 31}
+{"t": 1794039918.840609, "ev": "tcp_message", "fid": "a4a645bc-1394-466b-a039-f2d5a9b8ca93", "cid": "33eb4ead-85b2-4337-b23b-a7ddf417e534", "from_client": false, "size": 635}
+{"t": 1794039918.847946, "ev": "tcp_message", "fid": "a4a645bc-1394-466b-a039-f2d5a9b8ca93", "cid": "33eb4ead-85b2-4337-b23b-a7ddf417e534", "from_client": true, "size": 31}
+{"t": 1794039918.850945, "ev": "tcp_message", "fid": "1ece4591-1540-4e59-8f63-693effb19f47", "cid": "641beb3c-8e5f-41a6-b333-26457a09aa13", "from_client": false, "size": 5011}
+{"t": 1794039918.853945, "ev": "tcp_message", "fid": "5abd733c-9515-4c1d-aca6-adbdbdf0ee26", "cid": "7f9b94e0-0738-4851-928e-468983958f80", "from_client": true, "size": 1265}
+{"t": 1794039918.853945, "ev": "tcp_message", "fid": "2fa08ad0-de06-4b47-89f9-5e1d9817fc9d", "cid": "c0dc3e6c-0a6f-4bde-981e-21c487ee8f51", "from_client": true, "size": 31}
+{"t": 1794039918.86497, "ev": "tcp_message", "fid": "1ece4591-1540-4e59-8f63-693effb19f47", "cid": "641beb3c-8e5f-41a6-b333-26457a09aa13", "from_client": true, "size": 1275}
+{"t": 1794039918.867476, "ev": "tcp_message", "fid": "1ece4591-1540-4e59-8f63-693effb19f47", "cid": "641beb3c-8e5f-41a6-b333-26457a09aa13", "from_client": true, "size": 87}
+{"t": 1794039918.91495, "ev": "client_connected", "cid": "f1baf8bf-b889-4a9e-9992-94cc478ddd35"}
+{"t": 1794039918.918281, "ev": "client_connected", "cid": "ffc93859-fac8-4d8b-8a74-6c448af65896"}
+{"t": 1794039918.920281, "ev": "http_connect", "cid": "f1baf8bf-b889-4a9e-9992-94cc478ddd35", "host": "slp-singapore-uat.oss-ap-southeast-1.aliyuncs.com", "port": 443}
+{"t": 1794039918.921281, "ev": "client_connected", "cid": "7aeeb204-fa51-4f1a-8f84-9d7ae46156e2"}
+{"t": 1794039918.923282, "ev": "client_connected", "cid": "fdcb46a5-670c-4574-ade8-62d7c3ab2137"}
+{"t": 1794039918.925282, "ev": "http_connect", "cid": "ffc93859-fac8-4d8b-8a74-6c448af65896", "host": "slp-singapore-uat.oss-ap-southeast-1.aliyuncs.com", "port": 443}
+{"t": 1794039918.926792, "ev": "server_connected", "cid": "c828a437-f726-4463-8554-12f894ea2af1"}
+{"t": 1794039918.928797, "ev": "tcp_message", "fid": "865c87fb-bbc1-4f4f-8fac-907100908845", "cid": "c828a437-f726-4463-8554-12f894ea2af1", "from_client": true, "size": 517}
+{"t": 1794039918.930797, "ev": "client_connected", "cid": "0f164916-7a92-4c0e-ae30-051372aef0d4"}
+{"t": 1794039918.932797, "ev": "http_connect", "cid": "7aeeb204-fa51-4f1a-8f84-9d7ae46156e2", "host": "slp-singapore-uat.oss-ap-southeast-1.aliyuncs.com", "port": 443}
+{"t": 1794039918.9343, "ev": "http_connect", "cid": "fdcb46a5-670c-4574-ade8-62d7c3ab2137", "host": "slp-singapore-uat.oss-ap-southeast-1.aliyuncs.com", "port": 443}
+{"t": 1794039918.935305, "ev": "http_connect", "cid": "0f164916-7a92-4c0e-ae30-051372aef0d4", "host": "slp-singapore-uat.oss-ap-southeast-1.aliyuncs.com", "port": 443}
+{"t": 1794039918.936311, "ev": "tcp_start", "fid": "b4a9d3d5-00ed-4ac0-8a66-0be38f02ca80", "cid": "f1baf8bf-b889-4a9e-9992-94cc478ddd35", "host": "slp-singapore-uat.oss-ap-southeast-1.aliyuncs.com", "port": 443}
+{"t": 1794039918.93831, "ev": "server_connect", "cid": "f1baf8bf-b889-4a9e-9992-94cc478ddd35", "host": "slp-singapore-uat.oss-ap-southeast-1.aliyuncs.com", "port": 443}
+{"t": 1794039918.93931, "ev": "tcp_message", "fid": "2fa08ad0-de06-4b47-89f9-5e1d9817fc9d", "cid": "c0dc3e6c-0a6f-4bde-981e-21c487ee8f51", "from_client": false, "size": 1452}
+{"t": 1794039918.93931, "ev": "tcp_message", "fid": "1ece4591-1540-4e59-8f63-693effb19f47", "cid": "641beb3c-8e5f-41a6-b333-26457a09aa13", "from_client": false, "size": 3016}
+{"t": 1794039918.942817, "ev": "tcp_start", "fid": "c5ef7870-914c-47dc-ac8e-0b540ad730c6", "cid": "ffc93859-fac8-4d8b-8a74-6c448af65896", "host": "slp-singapore-uat.oss-ap-southeast-1.aliyuncs.com", "port": 443}
+{"t": 1794039918.943818, "ev": "server_connect", "cid": "ffc93859-fac8-4d8b-8a74-6c448af65896", "host": "slp-singapore-uat.oss-ap-southeast-1.aliyuncs.com", "port": 443}
+{"t": 1794039918.946329, "ev": "tcp_start", "fid": "ef7c9461-c1d9-47d5-b43d-91c3da4a8729", "cid": "7aeeb204-fa51-4f1a-8f84-9d7ae46156e2", "host": "slp-singapore-uat.oss-ap-southeast-1.aliyuncs.com", "port": 443}
+{"t": 1794039918.948328, "ev": "tcp_message", "fid": "2fa08ad0-de06-4b47-89f9-5e1d9817fc9d", "cid": "c0dc3e6c-0a6f-4bde-981e-21c487ee8f51", "from_client": false, "size": 1452}
+{"t": 1794039918.949328, "ev": "server_connect", "cid": "7aeeb204-fa51-4f1a-8f84-9d7ae46156e2", "host": "slp-singapore-uat.oss-ap-southeast-1.aliyuncs.com", "port": 443}
+{"t": 1794039918.949328, "ev": "tcp_start", "fid": "d2c53069-0a6f-494d-9f1e-31c4c73912a5", "cid": "fdcb46a5-670c-4574-ade8-62d7c3ab2137", "host": "slp-singapore-uat.oss-ap-southeast-1.aliyuncs.com", "port": 443}
+{"t": 1794039918.951329, "ev": "server_connect", "cid": "fdcb46a5-670c-4574-ade8-62d7c3ab2137", "host": "slp-singapore-uat.oss-ap-southeast-1.aliyuncs.com", "port": 443}
+{"t": 1794039918.953835, "ev": "tcp_start", "fid": "f5509c5b-cc2c-42b2-a37f-517a247a6f13", "cid": "0f164916-7a92-4c0e-ae30-051372aef0d4", "host": "slp-singapore-uat.oss-ap-southeast-1.aliyuncs.com", "port": 443}
+{"t": 1794039918.953835, "ev": "server_connect", "cid": "0f164916-7a92-4c0e-ae30-051372aef0d4", "host": "slp-singapore-uat.oss-ap-southeast-1.aliyuncs.com", "port": 443}
+{"t": 1794039918.955364, "ev": "tcp_message", "fid": "2fa08ad0-de06-4b47-89f9-5e1d9817fc9d", "cid": "c0dc3e6c-0a6f-4bde-981e-21c487ee8f51", "from_client": false, "size": 338}
+{"t": 1794039918.95747, "ev": "tcp_message", "fid": "1ece4591-1540-4e59-8f63-693effb19f47", "cid": "641beb3c-8e5f-41a6-b333-26457a09aa13", "from_client": true, "size": 91}
+{"t": 1794039918.95847, "ev": "tcp_message", "fid": "f03ee11b-8f3c-41dc-9815-492d5e38d2a0", "cid": "6f404f11-5160-4d89-9f99-85484fd09c2b", "from_client": false, "size": 4389}
+{"t": 1794039918.976281, "ev": "tcp_message", "fid": "f03ee11b-8f3c-41dc-9815-492d5e38d2a0", "cid": "6f404f11-5160-4d89-9f99-85484fd09c2b", "from_client": true, "size": 64}
+{"t": 1794039918.982282, "ev": "tcp_message", "fid": "f03ee11b-8f3c-41dc-9815-492d5e38d2a0", "cid": "6f404f11-5160-4d89-9f99-85484fd09c2b", "from_client": true, "size": 46}
+{"t": 1794039918.983281, "ev": "tcp_message", "fid": "f03ee11b-8f3c-41dc-9815-492d5e38d2a0", "cid": "6f404f11-5160-4d89-9f99-85484fd09c2b", "from_client": true, "size": 72}
+{"t": 1794039918.984281, "ev": "tcp_message", "fid": "f03ee11b-8f3c-41dc-9815-492d5e38d2a0", "cid": "6f404f11-5160-4d89-9f99-85484fd09c2b", "from_client": true, "size": 24}
+{"t": 1794039918.986347, "ev": "tcp_end", "fid": "f03ee11b-8f3c-41dc-9815-492d5e38d2a0", "cid": "6f404f11-5160-4d89-9f99-85484fd09c2b"}
+{"t": 1794039918.987348, "ev": "server_disconnected", "cid": "6f404f11-5160-4d89-9f99-85484fd09c2b"}
+{"t": 1794039918.987348, "ev": "tcp_message", "fid": "44168336-45c2-42aa-8400-63528850d3e2", "cid": "e1b598cd-be9b-4ac2-9cc1-0de6f2425916", "from_client": true, "size": 104}
+{"t": 1794039918.988347, "ev": "client_disconnected", "cid": "6f404f11-5160-4d89-9f99-85484fd09c2b", "error": "None"}
+{"t": 1794039919.009033, "ev": "server_connected", "cid": "168dd7e0-cf1c-4f24-bc10-bb03a16a1b26"}
+{"t": 1794039919.010033, "ev": "tcp_message", "fid": "98e8a02d-50e4-4300-8bd8-db3987adc573", "cid": "168dd7e0-cf1c-4f24-bc10-bb03a16a1b26", "from_client": true, "size": 517}
+{"t": 1794039919.015289, "ev": "tcp_message", "fid": "44168336-45c2-42aa-8400-63528850d3e2", "cid": "e1b598cd-be9b-4ac2-9cc1-0de6f2425916", "from_client": false, "size": 2861}
+{"t": 1794039919.018314, "ev": "tcp_message", "fid": "71594045-ff4a-4d3b-b186-5ae1e6c61d98", "cid": "c36de8d5-e9d8-4540-a265-08ec474ea3c8", "from_client": false, "size": 33}
+{"t": 1794039919.019314, "ev": "server_connected", "cid": "15cd9b50-3c07-4e65-8496-2fbc50035add"}
+{"t": 1794039919.020312, "ev": "tcp_message", "fid": "a7a6bfa9-2d52-4544-abe4-0bf1f1b98588", "cid": "15cd9b50-3c07-4e65-8496-2fbc50035add", "from_client": true, "size": 517}
+{"t": 1794039919.023312, "ev": "tcp_message", "fid": "44168336-45c2-42aa-8400-63528850d3e2", "cid": "e1b598cd-be9b-4ac2-9cc1-0de6f2425916", "from_client": true, "size": 31}
+{"t": 1794039919.024312, "ev": "tcp_message", "fid": "71594045-ff4a-4d3b-b186-5ae1e6c61d98", "cid": "c36de8d5-e9d8-4540-a265-08ec474ea3c8", "from_client": true, "size": 64}
+{"t": 1794039919.031819, "ev": "tcp_message", "fid": "71594045-ff4a-4d3b-b186-5ae1e6c61d98", "cid": "c36de8d5-e9d8-4540-a265-08ec474ea3c8", "from_client": true, "size": 46}
+{"t": 1794039919.03282, "ev": "tcp_message", "fid": "71594045-ff4a-4d3b-b186-5ae1e6c61d98", "cid": "c36de8d5-e9d8-4540-a265-08ec474ea3c8", "from_client": true, "size": 96}
+{"t": 1794039919.033818, "ev": "tcp_end", "fid": "71594045-ff4a-4d3b-b186-5ae1e6c61d98", "cid": "c36de8d5-e9d8-4540-a265-08ec474ea3c8"}
+{"t": 1794039919.036324, "ev": "server_disconnected", "cid": "c36de8d5-e9d8-4540-a265-08ec474ea3c8"}
+{"t": 1794039919.037324, "ev": "tcp_message", "fid": "5abd733c-9515-4c1d-aca6-adbdbdf0ee26", "cid": "7f9b94e0-0738-4851-928e-468983958f80", "from_client": true, "size": 78}
+{"t": 1794039919.038326, "ev": "client_disconnected", "cid": "c36de8d5-e9d8-4540-a265-08ec474ea3c8", "error": "None"}
+{"t": 1794039919.038326, "ev": "tcp_message", "fid": "348bb86e-0939-45f5-b9ca-c5bf7c4c2244", "cid": "34b5d5af-07ca-4574-9dd7-6d4ab1d9a2d3", "from_client": false, "size": 1452}
+{"t": 1794039919.107046, "ev": "tcp_message", "fid": "2fa08ad0-de06-4b47-89f9-5e1d9817fc9d", "cid": "c0dc3e6c-0a6f-4bde-981e-21c487ee8f51", "from_client": false, "size": 1035}
+{"t": 1794039919.112103, "ev": "tcp_message", "fid": "2fa08ad0-de06-4b47-89f9-5e1d9817fc9d", "cid": "c0dc3e6c-0a6f-4bde-981e-21c487ee8f51", "from_client": false, "size": 1452}
+{"t": 1794039919.119655, "ev": "tcp_message", "fid": "2fa08ad0-de06-4b47-89f9-5e1d9817fc9d", "cid": "c0dc3e6c-0a6f-4bde-981e-21c487ee8f51", "from_client": false, "size": 786}
+{"t": 1794039919.135001, "ev": "tcp_message", "fid": "fd48cdeb-ae16-438d-a7e1-295aec023571", "cid": "fb22e8bd-c8d8-483f-b9f9-491c15189dc3", "from_client": false, "size": 2904}
+{"t": 1794039919.21266, "ev": "tcp_message", "fid": "5abd733c-9515-4c1d-aca6-adbdbdf0ee26", "cid": "7f9b94e0-0738-4851-928e-468983958f80", "from_client": false, "size": 1452}
+{"t": 1794039919.214077, "ev": "tcp_message", "fid": "98e8a02d-50e4-4300-8bd8-db3987adc573", "cid": "168dd7e0-cf1c-4f24-bc10-bb03a16a1b26", "from_client": false, "size": 1452}
+{"t": 1794039919.219107, "ev": "tcp_message", "fid": "5abd733c-9515-4c1d-aca6-adbdbdf0ee26", "cid": "7f9b94e0-0738-4851-928e-468983958f80", "from_client": false, "size": 532}
+{"t": 1794039919.221108, "ev": "tcp_message", "fid": "98e8a02d-50e4-4300-8bd8-db3987adc573", "cid": "168dd7e0-cf1c-4f24-bc10-bb03a16a1b26", "from_client": false, "size": 1452}
+{"t": 1794039919.226613, "ev": "tcp_message", "fid": "98e8a02d-50e4-4300-8bd8-db3987adc573", "cid": "168dd7e0-cf1c-4f24-bc10-bb03a16a1b26", "from_client": false, "size": 1452}
+{"t": 1794039919.233971, "ev": "tcp_message", "fid": "98e8a02d-50e4-4300-8bd8-db3987adc573", "cid": "168dd7e0-cf1c-4f24-bc10-bb03a16a1b26", "from_client": false, "size": 33}
+{"t": 1794039919.235977, "ev": "tcp_message", "fid": "a7a6bfa9-2d52-4544-abe4-0bf1f1b98588", "cid": "15cd9b50-3c07-4e65-8496-2fbc50035add", "from_client": false, "size": 1452}
+{"t": 1794039919.280788, "ev": "tcp_message", "fid": "98e8a02d-50e4-4300-8bd8-db3987adc573", "cid": "168dd7e0-cf1c-4f24-bc10-bb03a16a1b26", "from_client": true, "size": 64}
+{"t": 1794039919.283788, "ev": "tcp_message", "fid": "98e8a02d-50e4-4300-8bd8-db3987adc573", "cid": "168dd7e0-cf1c-4f24-bc10-bb03a16a1b26", "from_client": true, "size": 46}
+{"t": 1794039919.286297, "ev": "tcp_message", "fid": "348bb86e-0939-45f5-b9ca-c5bf7c4c2244", "cid": "34b5d5af-07ca-4574-9dd7-6d4ab1d9a2d3", "from_client": false, "size": 2937}
+{"t": 1794039919.286297, "ev": "tcp_message", "fid": "98e8a02d-50e4-4300-8bd8-db3987adc573", "cid": "168dd7e0-cf1c-4f24-bc10-bb03a16a1b26", "from_client": true, "size": 72}
+{"t": 1794039919.289555, "ev": "tcp_message", "fid": "98e8a02d-50e4-4300-8bd8-db3987adc573", "cid": "168dd7e0-cf1c-4f24-bc10-bb03a16a1b26", "from_client": true, "size": 1416}
+{"t": 1794039919.29506, "ev": "tcp_message", "fid": "348bb86e-0939-45f5-b9ca-c5bf7c4c2244", "cid": "34b5d5af-07ca-4574-9dd7-6d4ab1d9a2d3", "from_client": true, "size": 64}
+{"t": 1794039919.297582, "ev": "tcp_message", "fid": "348bb86e-0939-45f5-b9ca-c5bf7c4c2244", "cid": "34b5d5af-07ca-4574-9dd7-6d4ab1d9a2d3", "from_client": true, "size": 46}
+{"t": 1794039919.301585, "ev": "tcp_message", "fid": "348bb86e-0939-45f5-b9ca-c5bf7c4c2244", "cid": "34b5d5af-07ca-4574-9dd7-6d4ab1d9a2d3", "from_client": true, "size": 72}
+{"t": 1794039919.303044, "ev": "tcp_message", "fid": "5abd733c-9515-4c1d-aca6-adbdbdf0ee26", "cid": "7f9b94e0-0738-4851-928e-468983958f80", "from_client": true, "size": 86}
+{"t": 1794039919.303547, "ev": "tcp_message", "fid": "348bb86e-0939-45f5-b9ca-c5bf7c4c2244", "cid": "34b5d5af-07ca-4574-9dd7-6d4ab1d9a2d3", "from_client": true, "size": 24}
+{"t": 1794039919.305061, "ev": "tcp_end", "fid": "348bb86e-0939-45f5-b9ca-c5bf7c4c2244", "cid": "34b5d5af-07ca-4574-9dd7-6d4ab1d9a2d3"}
+{"t": 1794039919.308064, "ev": "server_disconnected", "cid": "34b5d5af-07ca-4574-9dd7-6d4ab1d9a2d3"}
+{"t": 1794039919.308064, "ev": "tcp_message", "fid": "1ece4591-1540-4e59-8f63-693effb19f47", "cid": "641beb3c-8e5f-41a6-b333-26457a09aa13", "from_client": true, "size": 91}
+{"t": 1794039919.310064, "ev": "client_disconnected", "cid": "34b5d5af-07ca-4574-9dd7-6d4ab1d9a2d3", "error": "None"}
+{"t": 1794039919.313066, "ev": "server_connected", "cid": "fdcb46a5-670c-4574-ade8-62d7c3ab2137"}
+{"t": 1794039919.315559, "ev": "tcp_message", "fid": "d2c53069-0a6f-494d-9f1e-31c4c73912a5", "cid": "fdcb46a5-670c-4574-ade8-62d7c3ab2137", "from_client": true, "size": 517}
+{"t": 1794039919.316563, "ev": "server_connected", "cid": "f1baf8bf-b889-4a9e-9992-94cc478ddd35"}
+{"t": 1794039919.317563, "ev": "tcp_message", "fid": "b4a9d3d5-00ed-4ac0-8a66-0be38f02ca80", "cid": "f1baf8bf-b889-4a9e-9992-94cc478ddd35", "from_client": true, "size": 517}
+{"t": 1794039919.319562, "ev": "server_connected", "cid": "0f164916-7a92-4c0e-ae30-051372aef0d4"}
+{"t": 1794039919.320562, "ev": "tcp_message", "fid": "f5509c5b-cc2c-42b2-a37f-517a247a6f13", "cid": "0f164916-7a92-4c0e-ae30-051372aef0d4", "from_client": true, "size": 517}
+{"t": 1794039919.33507, "ev": "tcp_message", "fid": "5abd733c-9515-4c1d-aca6-adbdbdf0ee26", "cid": "7f9b94e0-0738-4851-928e-468983958f80", "from_client": false, "size": 929}
+{"t": 1794039919.338622, "ev": "tcp_message", "fid": "5abd733c-9515-4c1d-aca6-adbdbdf0ee26", "cid": "7f9b94e0-0738-4851-928e-468983958f80", "from_client": false, "size": 31}
+{"t": 1794039919.385114, "ev": "tcp_message", "fid": "fd48cdeb-ae16-438d-a7e1-295aec023571", "cid": "fb22e8bd-c8d8-483f-b9f9-491c15189dc3", "from_client": false, "size": 1452}
+{"t": 1794039919.390184, "ev": "tcp_message", "fid": "fd48cdeb-ae16-438d-a7e1-295aec023571", "cid": "fb22e8bd-c8d8-483f-b9f9-491c15189dc3", "from_client": false, "size": 33}
+{"t": 1794039919.429972, "ev": "tcp_message", "fid": "fd48cdeb-ae16-438d-a7e1-295aec023571", "cid": "fb22e8bd-c8d8-483f-b9f9-491c15189dc3", "from_client": true, "size": 64}
+{"t": 1794039919.439563, "ev": "tcp_message", "fid": "fd48cdeb-ae16-438d-a7e1-295aec023571", "cid": "fb22e8bd-c8d8-483f-b9f9-491c15189dc3", "from_client": true, "size": 83}
+{"t": 1794039919.441066, "ev": "tcp_message", "fid": "fd48cdeb-ae16-438d-a7e1-295aec023571", "cid": "fb22e8bd-c8d8-483f-b9f9-491c15189dc3", "from_client": true, "size": 35}
+{"t": 1794039919.441066, "ev": "tcp_message", "fid": "fd48cdeb-ae16-438d-a7e1-295aec023571", "cid": "fb22e8bd-c8d8-483f-b9f9-491c15189dc3", "from_client": true, "size": 1405}
+{"t": 1794039919.478352, "ev": "tcp_message", "fid": "98e8a02d-50e4-4300-8bd8-db3987adc573", "cid": "168dd7e0-cf1c-4f24-bc10-bb03a16a1b26", "from_client": false, "size": 271}
+{"t": 1794039919.479352, "ev": "tcp_message", "fid": "98e8a02d-50e4-4300-8bd8-db3987adc573", "cid": "168dd7e0-cf1c-4f24-bc10-bb03a16a1b26", "from_client": false, "size": 333}
+{"t": 1794039919.484352, "ev": "tcp_message", "fid": "98e8a02d-50e4-4300-8bd8-db3987adc573", "cid": "168dd7e0-cf1c-4f24-bc10-bb03a16a1b26", "from_client": false, "size": 31}
+{"t": 1794039919.530064, "ev": "tcp_message", "fid": "98e8a02d-50e4-4300-8bd8-db3987adc573", "cid": "168dd7e0-cf1c-4f24-bc10-bb03a16a1b26", "from_client": true, "size": 31}
+{"t": 1794039919.58019, "ev": "tcp_message", "fid": "98e8a02d-50e4-4300-8bd8-db3987adc573", "cid": "168dd7e0-cf1c-4f24-bc10-bb03a16a1b26", "from_client": false, "size": 1452}
+{"t": 1794039919.586694, "ev": "tcp_message", "fid": "98e8a02d-50e4-4300-8bd8-db3987adc573", "cid": "168dd7e0-cf1c-4f24-bc10-bb03a16a1b26", "from_client": false, "size": 401}
+{"t": 1794039919.603433, "ev": "tcp_message", "fid": "1ece4591-1540-4e59-8f63-693effb19f47", "cid": "641beb3c-8e5f-41a6-b333-26457a09aa13", "from_client": false, "size": 4932}
+{"t": 1794039919.62994, "ev": "tcp_message", "fid": "1ece4591-1540-4e59-8f63-693effb19f47", "cid": "641beb3c-8e5f-41a6-b333-26457a09aa13", "from_client": false, "size": 1452}
+{"t": 1794039919.636263, "ev": "tcp_message", "fid": "1ece4591-1540-4e59-8f63-693effb19f47", "cid": "641beb3c-8e5f-41a6-b333-26457a09aa13", "from_client": false, "size": 1114}
+{"t": 1794039919.642231, "ev": "tcp_message", "fid": "fd48cdeb-ae16-438d-a7e1-295aec023571", "cid": "fb22e8bd-c8d8-483f-b9f9-491c15189dc3", "from_client": false, "size": 271}
+{"t": 1794039919.643231, "ev": "tcp_message", "fid": "fd48cdeb-ae16-438d-a7e1-295aec023571", "cid": "fb22e8bd-c8d8-483f-b9f9-491c15189dc3", "from_client": false, "size": 333}
+{"t": 1794039919.668395, "ev": "tcp_message", "fid": "d2c53069-0a6f-494d-9f1e-31c4c73912a5", "cid": "fdcb46a5-670c-4574-ade8-62d7c3ab2137", "from_client": false, "size": 1452}
+{"t": 1794039919.670395, "ev": "tcp_message", "fid": "d2c53069-0a6f-494d-9f1e-31c4c73912a5", "cid": "fdcb46a5-670c-4574-ade8-62d7c3ab2137", "from_client": false, "size": 4801}
+{"t": 1794039919.673396, "ev": "tcp_message", "fid": "b4a9d3d5-00ed-4ac0-8a66-0be38f02ca80", "cid": "f1baf8bf-b889-4a9e-9992-94cc478ddd35", "from_client": false, "size": 2904}
+{"t": 1794039919.676903, "ev": "tcp_message", "fid": "f5509c5b-cc2c-42b2-a37f-517a247a6f13", "cid": "0f164916-7a92-4c0e-ae30-051372aef0d4", "from_client": false, "size": 1452}
+{"t": 1794039919.68342, "ev": "tcp_message", "fid": "fd48cdeb-ae16-438d-a7e1-295aec023571", "cid": "fb22e8bd-c8d8-483f-b9f9-491c15189dc3", "from_client": true, "size": 31}
+{"t": 1794039919.690998, "ev": "tcp_message", "fid": "d2c53069-0a6f-494d-9f1e-31c4c73912a5", "cid": "fdcb46a5-670c-4574-ade8-62d7c3ab2137", "from_client": true, "size": 93}
+{"t": 1794039919.736183, "ev": "tcp_message", "fid": "a4a645bc-1394-466b-a039-f2d5a9b8ca93", "cid": "33eb4ead-85b2-4337-b23b-a7ddf417e534", "from_client": false, "size": 692}
+{"t": 1794039919.811689, "ev": "tcp_message", "fid": "5abd733c-9515-4c1d-aca6-adbdbdf0ee26", "cid": "7f9b94e0-0738-4851-928e-468983958f80", "from_client": false, "size": 1452}
+{"t": 1794039919.818516, "ev": "tcp_message", "fid": "5abd733c-9515-4c1d-aca6-adbdbdf0ee26", "cid": "7f9b94e0-0738-4851-928e-468983958f80", "from_client": false, "size": 850}
+{"t": 1794039920.031048, "ev": "tcp_message", "fid": "d2c53069-0a6f-494d-9f1e-31c4c73912a5", "cid": "fdcb46a5-670c-4574-ade8-62d7c3ab2137", "from_client": false, "size": 306}
+{"t": 1794039920.040555, "ev": "tcp_message", "fid": "d2c53069-0a6f-494d-9f1e-31c4c73912a5", "cid": "fdcb46a5-670c-4574-ade8-62d7c3ab2137", "from_client": true, "size": 388}
+{"t": 1794039920.105481, "ev": "tcp_message", "fid": "b4a9d3d5-00ed-4ac0-8a66-0be38f02ca80", "cid": "f1baf8bf-b889-4a9e-9992-94cc478ddd35", "from_client": false, "size": 3349}
+{"t": 1794039920.106483, "ev": "tcp_message", "fid": "f5509c5b-cc2c-42b2-a37f-517a247a6f13", "cid": "0f164916-7a92-4c0e-ae30-051372aef0d4", "from_client": false, "size": 4801}
+{"t": 1794039920.132919, "ev": "tcp_message", "fid": "f5509c5b-cc2c-42b2-a37f-517a247a6f13", "cid": "0f164916-7a92-4c0e-ae30-051372aef0d4", "from_client": true, "size": 93}
+{"t": 1794039920.133424, "ev": "tcp_message", "fid": "b4a9d3d5-00ed-4ac0-8a66-0be38f02ca80", "cid": "f1baf8bf-b889-4a9e-9992-94cc478ddd35", "from_client": true, "size": 93}
+{"t": 1794039920.158445, "ev": "tcp_message", "fid": "a7a6bfa9-2d52-4544-abe4-0bf1f1b98588", "cid": "15cd9b50-3c07-4e65-8496-2fbc50035add", "from_client": false, "size": 2904}
+{"t": 1794039920.316259, "ev": "server_connected", "cid": "7aeeb204-fa51-4f1a-8f84-9d7ae46156e2"}
+{"t": 1794039920.318258, "ev": "tcp_message", "fid": "ef7c9461-c1d9-47d5-b43d-91c3da4a8729", "cid": "7aeeb204-fa51-4f1a-8f84-9d7ae46156e2", "from_client": true, "size": 517}
+{"t": 1794039920.320258, "ev": "server_connected", "cid": "ffc93859-fac8-4d8b-8a74-6c448af65896"}
+{"t": 1794039920.321259, "ev": "tcp_message", "fid": "c5ef7870-914c-47dc-ac8e-0b540ad730c6", "cid": "ffc93859-fac8-4d8b-8a74-6c448af65896", "from_client": true, "size": 517}
+{"t": 1794039920.366213, "ev": "tcp_message", "fid": "865c87fb-bbc1-4f4f-8fac-907100908845", "cid": "c828a437-f726-4463-8554-12f894ea2af1", "from_client": false, "size": 2904}
+{"t": 1794039920.402659, "ev": "tcp_message", "fid": "a7a6bfa9-2d52-4544-abe4-0bf1f1b98588", "cid": "15cd9b50-3c07-4e65-8496-2fbc50035add", "from_client": false, "size": 33}
+{"t": 1794039920.409101, "ev": "tcp_message", "fid": "a7a6bfa9-2d52-4544-abe4-0bf1f1b98588", "cid": "15cd9b50-3c07-4e65-8496-2fbc50035add", "from_client": true, "size": 64}
+{"t": 1794039920.416131, "ev": "tcp_message", "fid": "a7a6bfa9-2d52-4544-abe4-0bf1f1b98588", "cid": "15cd9b50-3c07-4e65-8496-2fbc50035add", "from_client": true, "size": 46}
+{"t": 1794039920.417684, "ev": "tcp_message", "fid": "a7a6bfa9-2d52-4544-abe4-0bf1f1b98588", "cid": "15cd9b50-3c07-4e65-8496-2fbc50035add", "from_client": true, "size": 72}
+{"t": 1794039920.421236, "ev": "tcp_message", "fid": "a7a6bfa9-2d52-4544-abe4-0bf1f1b98588", "cid": "15cd9b50-3c07-4e65-8496-2fbc50035add", "from_client": true, "size": 24}
+{"t": 1794039920.422233, "ev": "tcp_end", "fid": "a7a6bfa9-2d52-4544-abe4-0bf1f1b98588", "cid": "15cd9b50-3c07-4e65-8496-2fbc50035add"}
+{"t": 1794039920.424233, "ev": "server_disconnected", "cid": "15cd9b50-3c07-4e65-8496-2fbc50035add"}
+{"t": 1794039920.425234, "ev": "tcp_message", "fid": "fd48cdeb-ae16-438d-a7e1-295aec023571", "cid": "fb22e8bd-c8d8-483f-b9f9-491c15189dc3", "from_client": true, "size": 1319}
+{"t": 1794039920.426744, "ev": "client_disconnected", "cid": "15cd9b50-3c07-4e65-8496-2fbc50035add", "error": "None"}
+{"t": 1794039920.47436, "ev": "tcp_message", "fid": "b4a9d3d5-00ed-4ac0-8a66-0be38f02ca80", "cid": "f1baf8bf-b889-4a9e-9992-94cc478ddd35", "from_client": false, "size": 306}
+{"t": 1794039920.475361, "ev": "tcp_message", "fid": "f5509c5b-cc2c-42b2-a37f-517a247a6f13", "cid": "0f164916-7a92-4c0e-ae30-051372aef0d4", "from_client": false, "size": 306}
+{"t": 1794039920.482574, "ev": "tcp_message", "fid": "b4a9d3d5-00ed-4ac0-8a66-0be38f02ca80", "cid": "f1baf8bf-b889-4a9e-9992-94cc478ddd35", "from_client": true, "size": 380}
+{"t": 1794039920.485077, "ev": "tcp_message", "fid": "f5509c5b-cc2c-42b2-a37f-517a247a6f13", "cid": "0f164916-7a92-4c0e-ae30-051372aef0d4", "from_client": true, "size": 382}
+{"t": 1794039920.664981, "ev": "tcp_message", "fid": "ef7c9461-c1d9-47d5-b43d-91c3da4a8729", "cid": "7aeeb204-fa51-4f1a-8f84-9d7ae46156e2", "from_client": false, "size": 1452}
+{"t": 1794039920.666492, "ev": "tcp_message", "fid": "ef7c9461-c1d9-47d5-b43d-91c3da4a8729", "cid": "7aeeb204-fa51-4f1a-8f84-9d7ae46156e2", "from_client": false, "size": 2904}
+{"t": 1794039920.667496, "ev": "tcp_message", "fid": "ef7c9461-c1d9-47d5-b43d-91c3da4a8729", "cid": "7aeeb204-fa51-4f1a-8f84-9d7ae46156e2", "from_client": false, "size": 1897}
+{"t": 1794039920.668496, "ev": "tcp_message", "fid": "fd48cdeb-ae16-438d-a7e1-295aec023571", "cid": "fb22e8bd-c8d8-483f-b9f9-491c15189dc3", "from_client": false, "size": 1483}
+{"t": 1794039920.669496, "ev": "tcp_message", "fid": "fd30d43b-680f-47ff-bff4-53bd43b3f2c6", "cid": "cd59578a-d5f7-49cc-b1fa-7de4cd93004c", "from_client": false, "size": 2937}
+{"t": 1794039920.672498, "ev": "tcp_message", "fid": "c5ef7870-914c-47dc-ac8e-0b540ad730c6", "cid": "ffc93859-fac8-4d8b-8a74-6c448af65896", "from_client": false, "size": 1452}
+{"t": 1794039920.676012, "ev": "tcp_message", "fid": "c5ef7870-914c-47dc-ac8e-0b540ad730c6", "cid": "ffc93859-fac8-4d8b-8a74-6c448af65896", "from_client": false, "size": 4801}
+{"t": 1794039920.686164, "ev": "tcp_message", "fid": "fd30d43b-680f-47ff-bff4-53bd43b3f2c6", "cid": "cd59578a-d5f7-49cc-b1fa-7de4cd93004c", "from_client": true, "size": 64}
+{"t": 1794039920.692162, "ev": "tcp_message", "fid": "fd30d43b-680f-47ff-bff4-53bd43b3f2c6", "cid": "cd59578a-d5f7-49cc-b1fa-7de4cd93004c", "from_client": true, "size": 46}
+{"t": 1794039920.693866, "ev": "tcp_message", "fid": "fd30d43b-680f-47ff-bff4-53bd43b3f2c6", "cid": "cd59578a-d5f7-49cc-b1fa-7de4cd93004c", "from_client": true, "size": 96}
+{"t": 1794039920.697744, "ev": "tcp_message", "fid": "c5ef7870-914c-47dc-ac8e-0b540ad730c6", "cid": "ffc93859-fac8-4d8b-8a74-6c448af65896", "from_client": true, "size": 93}
+{"t": 1794039920.698747, "ev": "tcp_message", "fid": "5abd733c-9515-4c1d-aca6-adbdbdf0ee26", "cid": "7f9b94e0-0738-4851-928e-468983958f80", "from_client": true, "size": 90}
+{"t": 1794039920.699749, "ev": "tcp_end", "fid": "fd30d43b-680f-47ff-bff4-53bd43b3f2c6", "cid": "cd59578a-d5f7-49cc-b1fa-7de4cd93004c"}
+{"t": 1794039920.701747, "ev": "server_disconnected", "cid": "cd59578a-d5f7-49cc-b1fa-7de4cd93004c"}
+{"t": 1794039920.703747, "ev": "client_disconnected", "cid": "cd59578a-d5f7-49cc-b1fa-7de4cd93004c", "error": "None"}
+{"t": 1794039920.724006, "ev": "tcp_message", "fid": "ef7c9461-c1d9-47d5-b43d-91c3da4a8729", "cid": "7aeeb204-fa51-4f1a-8f84-9d7ae46156e2", "from_client": true, "size": 93}
+{"t": 1794039920.844102, "ev": "tcp_message", "fid": "b4a9d3d5-00ed-4ac0-8a66-0be38f02ca80", "cid": "f1baf8bf-b889-4a9e-9992-94cc478ddd35", "from_client": false, "size": 462}
+{"t": 1794039920.851751, "ev": "tcp_message", "fid": "f5509c5b-cc2c-42b2-a37f-517a247a6f13", "cid": "0f164916-7a92-4c0e-ae30-051372aef0d4", "from_client": false, "size": 463}
+{"t": 1794039920.857313, "ev": "tcp_message", "fid": "f5509c5b-cc2c-42b2-a37f-517a247a6f13", "cid": "0f164916-7a92-4c0e-ae30-051372aef0d4", "from_client": true, "size": 387}
+{"t": 1794039920.860317, "ev": "tcp_message", "fid": "b4a9d3d5-00ed-4ac0-8a66-0be38f02ca80", "cid": "f1baf8bf-b889-4a9e-9992-94cc478ddd35", "from_client": true, "size": 382}
+{"t": 1794039920.876088, "ev": "tcp_message", "fid": "865c87fb-bbc1-4f4f-8fac-907100908845", "cid": "c828a437-f726-4463-8554-12f894ea2af1", "from_client": false, "size": 1485}
+{"t": 1794039920.887442, "ev": "tcp_message", "fid": "865c87fb-bbc1-4f4f-8fac-907100908845", "cid": "c828a437-f726-4463-8554-12f894ea2af1", "from_client": true, "size": 64}
+{"t": 1794039920.893443, "ev": "tcp_message", "fid": "865c87fb-bbc1-4f4f-8fac-907100908845", "cid": "c828a437-f726-4463-8554-12f894ea2af1", "from_client": true, "size": 46}
+{"t": 1794039920.894946, "ev": "tcp_message", "fid": "865c87fb-bbc1-4f4f-8fac-907100908845", "cid": "c828a437-f726-4463-8554-12f894ea2af1", "from_client": true, "size": 72}
+{"t": 1794039920.89695, "ev": "tcp_message", "fid": "865c87fb-bbc1-4f4f-8fac-907100908845", "cid": "c828a437-f726-4463-8554-12f894ea2af1", "from_client": true, "size": 24}
+{"t": 1794039920.898846, "ev": "tcp_end", "fid": "865c87fb-bbc1-4f4f-8fac-907100908845", "cid": "c828a437-f726-4463-8554-12f894ea2af1"}
+{"t": 1794039920.899851, "ev": "server_disconnected", "cid": "c828a437-f726-4463-8554-12f894ea2af1"}
+{"t": 1794039920.90085, "ev": "tcp_message", "fid": "1ece4591-1540-4e59-8f63-693effb19f47", "cid": "641beb3c-8e5f-41a6-b333-26457a09aa13", "from_client": true, "size": 89}
+{"t": 1794039920.901849, "ev": "client_disconnected", "cid": "c828a437-f726-4463-8554-12f894ea2af1", "error": "None"}
+{"t": 1794039920.913778, "ev": "tcp_message", "fid": "fd48cdeb-ae16-438d-a7e1-295aec023571", "cid": "fb22e8bd-c8d8-483f-b9f9-491c15189dc3", "from_client": false, "size": 1452}
+{"t": 1794039921.061629, "ev": "tcp_message", "fid": "ef7c9461-c1d9-47d5-b43d-91c3da4a8729", "cid": "7aeeb204-fa51-4f1a-8f84-9d7ae46156e2", "from_client": false, "size": 306}
+{"t": 1794039921.069032, "ev": "tcp_message", "fid": "ef7c9461-c1d9-47d5-b43d-91c3da4a8729", "cid": "7aeeb204-fa51-4f1a-8f84-9d7ae46156e2", "from_client": true, "size": 380}
+{"t": 1794039921.150736, "ev": "tcp_message", "fid": "fd48cdeb-ae16-438d-a7e1-295aec023571", "cid": "fb22e8bd-c8d8-483f-b9f9-491c15189dc3", "from_client": false, "size": 714}
+{"t": 1794039921.232579, "ev": "tcp_message", "fid": "b4a9d3d5-00ed-4ac0-8a66-0be38f02ca80", "cid": "f1baf8bf-b889-4a9e-9992-94cc478ddd35", "from_client": false, "size": 463}
+{"t": 1794039921.237334, "ev": "tcp_message", "fid": "b4a9d3d5-00ed-4ac0-8a66-0be38f02ca80", "cid": "f1baf8bf-b889-4a9e-9992-94cc478ddd35", "from_client": true, "size": 376}
+{"t": 1794039921.31065, "ev": "tcp_message", "fid": "d2c53069-0a6f-494d-9f1e-31c4c73912a5", "cid": "fdcb46a5-670c-4574-ade8-62d7c3ab2137", "from_client": false, "size": 453}
+{"t": 1794039921.426055, "ev": "tcp_message", "fid": "ef7c9461-c1d9-47d5-b43d-91c3da4a8729", "cid": "7aeeb204-fa51-4f1a-8f84-9d7ae46156e2", "from_client": false, "size": 462}
+{"t": 1794039921.49128, "ev": "tcp_message", "fid": "5abd733c-9515-4c1d-aca6-adbdbdf0ee26", "cid": "7f9b94e0-0738-4851-928e-468983958f80", "from_client": false, "size": 1452}
+{"t": 1794039921.497449, "ev": "tcp_message", "fid": "5abd733c-9515-4c1d-aca6-adbdbdf0ee26", "cid": "7f9b94e0-0738-4851-928e-468983958f80", "from_client": false, "size": 1452}
+{"t": 1794039921.590657, "ev": "tcp_message", "fid": "44168336-45c2-42aa-8400-63528850d3e2", "cid": "e1b598cd-be9b-4ac2-9cc1-0de6f2425916", "from_client": false, "size": 2370}
+{"t": 1794039921.610407, "ev": "tcp_message", "fid": "b4a9d3d5-00ed-4ac0-8a66-0be38f02ca80", "cid": "f1baf8bf-b889-4a9e-9992-94cc478ddd35", "from_client": false, "size": 473}
+{"t": 1794039921.732589, "ev": "tcp_message", "fid": "5abd733c-9515-4c1d-aca6-adbdbdf0ee26", "cid": "7f9b94e0-0738-4851-928e-468983958f80", "from_client": false, "size": 1452}
+{"t": 1794039921.740128, "ev": "tcp_message", "fid": "5abd733c-9515-4c1d-aca6-adbdbdf0ee26", "cid": "7f9b94e0-0738-4851-928e-468983958f80", "from_client": false, "size": 14520}
+{"t": 1794039921.78635, "ev": "tcp_message", "fid": "5abd733c-9515-4c1d-aca6-adbdbdf0ee26", "cid": "7f9b94e0-0738-4851-928e-468983958f80", "from_client": false, "size": 4356}
+{"t": 1794039921.805927, "ev": "tcp_message", "fid": "5abd733c-9515-4c1d-aca6-adbdbdf0ee26", "cid": "7f9b94e0-0738-4851-928e-468983958f80", "from_client": false, "size": 2904}
+{"t": 1794039921.878387, "ev": "tcp_message", "fid": "1ece4591-1540-4e59-8f63-693effb19f47", "cid": "641beb3c-8e5f-41a6-b333-26457a09aa13", "from_client": false, "size": 1011}
+{"t": 1794039921.968385, "ev": "tcp_message", "fid": "c5ef7870-914c-47dc-ac8e-0b540ad730c6", "cid": "ffc93859-fac8-4d8b-8a74-6c448af65896", "from_client": false, "size": 306}
+{"t": 1794039921.977082, "ev": "tcp_message", "fid": "c5ef7870-914c-47dc-ac8e-0b540ad730c6", "cid": "ffc93859-fac8-4d8b-8a74-6c448af65896", "from_client": true, "size": 380}
+{"t": 1794039922.078144, "ev": "tcp_message", "fid": "fd48cdeb-ae16-438d-a7e1-295aec023571", "cid": "fb22e8bd-c8d8-483f-b9f9-491c15189dc3", "from_client": false, "size": 3587}
+{"t": 1794039922.104739, "ev": "tcp_message", "fid": "f5509c5b-cc2c-42b2-a37f-517a247a6f13", "cid": "0f164916-7a92-4c0e-ae30-051372aef0d4", "from_client": false, "size": 463}
+{"t": 1794039922.11376, "ev": "tcp_message", "fid": "5abd733c-9515-4c1d-aca6-adbdbdf0ee26", "cid": "7f9b94e0-0738-4851-928e-468983958f80", "from_client": false, "size": 11910}
+{"t": 1794039922.341766, "ev": "tcp_message", "fid": "c5ef7870-914c-47dc-ac8e-0b540ad730c6", "cid": "ffc93859-fac8-4d8b-8a74-6c448af65896", "from_client": false, "size": 462}
+{"t": 1794039922.463201, "ev": "tcp_message", "fid": "1ece4591-1540-4e59-8f63-693effb19f47", "cid": "641beb3c-8e5f-41a6-b333-26457a09aa13", "from_client": false, "size": 1146}
+{"t": 1794039922.546822, "ev": "client_connected", "cid": "9a8aa4bf-64bf-4b47-8c63-e4a52fa7f81c"}
+{"t": 1794039922.549824, "ev": "http_connect", "cid": "9a8aa4bf-64bf-4b47-8c63-e4a52fa7f81c", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039922.556336, "ev": "tcp_start", "fid": "d049c2cc-c43f-48ba-899b-f44f51c73371", "cid": "9a8aa4bf-64bf-4b47-8c63-e4a52fa7f81c", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039922.557337, "ev": "server_connect", "cid": "9a8aa4bf-64bf-4b47-8c63-e4a52fa7f81c", "host": "d-lms-sg-uat.byd.com", "port": 443}
+{"t": 1794039922.707797, "ev": "tcp_message", "fid": "1ece4591-1540-4e59-8f63-693effb19f47", "cid": "641beb3c-8e5f-41a6-b333-26457a09aa13", "from_client": false, "size": 1568}
+{"t": 1794039922.756141, "ev": "server_connected", "cid": "9a8aa4bf-64bf-4b47-8c63-e4a52fa7f81c"}
+{"t": 1794039922.75729, "ev": "tcp_message", "fid": "d049c2cc-c43f-48ba-899b-f44f51c73371", "cid": "9a8aa4bf-64bf-4b47-8c63-e4a52fa7f81c", "from_client": true, "size": 517}
+{"t": 1794039923.222197, "ev": "tcp_message", "fid": "d049c2cc-c43f-48ba-899b-f44f51c73371", "cid": "9a8aa4bf-64bf-4b47-8c63-e4a52fa7f81c", "from_client": false, "size": 1452}
+{"t": 1794039924.088793, "ev": "tcp_message", "fid": "d049c2cc-c43f-48ba-899b-f44f51c73371", "cid": "9a8aa4bf-64bf-4b47-8c63-e4a52fa7f81c", "from_client": false, "size": 2937}

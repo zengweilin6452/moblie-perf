@@ -14,7 +14,7 @@ import os
 import sys
 from pathlib import Path
 
-from . import netprof
+from . import netprof, overhead, segments
 from .adb import default_call_device, default_repo_root, first_online_device, resolve_adb
 from .gate import GateBusyError
 from .har_writer import (
@@ -25,7 +25,7 @@ from .har_writer import (
 )
 from .judge import JudgeSpec
 from .kit import CollectError, PerfKit, ProfileMismatchError, TrendError
-from .report import assemble_run_report, write_html, write_report
+from .report import RunNotFoundError, assemble_run_report, write_html, write_report
 from .store import PerfStore
 
 DEFAULT_ITEMS = "CPU,Memory"  # 不含 FPS：FPS 每次启动弹告知框，无人值守不可用
@@ -251,6 +251,59 @@ def build_parser() -> argparse.ArgumentParser:
     leak_parser.add_argument("--serial", help="设备 serial（泄漏趋势只读库，不连设备）")
     leak_parser.add_argument("--adb", help="adb 可执行文件路径（默认走三级解析）")
     leak_parser.add_argument("--db", help="SQLite 路径（默认 <repo>/data/mobile_perf.db）")
+
+    overhead_parser = sub.add_parser(
+        "overhead",
+        help="采集开销对照：开采集 vs 关采集两份报告的逐指标差异（阈值归宿主）",
+    )
+    overhead_parser.add_argument("on", help="开采集一侧：report.json 路径或 run 标识")
+    overhead_parser.add_argument("off", help="关采集一侧：report.json 路径或 run 标识")
+    overhead_parser.add_argument(
+        "--metric",
+        action="append",
+        default=[],
+        help="待比较的 canonical key，可重复（默认帧耗时/卡顿与 page_load_ms）",
+    )
+    overhead_parser.add_argument(
+        "--threshold-pct",
+        type=float,
+        default=None,
+        help="相对差阈值 %%（宿主显式传入、不入库）；不传只给差值、不判定",
+    )
+    overhead_parser.add_argument(
+        "--statistic",
+        choices=overhead.STATISTICS,
+        default="median",
+        help="比较 metricsSummary 的哪个聚合值（默认 median）",
+    )
+    overhead_parser.add_argument(
+        "--min-samples",
+        type=int,
+        default=overhead.DEFAULT_MIN_SAMPLES,
+        help=f"样本数下限（默认 {overhead.DEFAULT_MIN_SAMPLES}；低于即 not_tested）",
+    )
+    overhead_parser.add_argument("--runs-dir", help="run 产物根目录（按 run 标识取报告时用）")
+    overhead_parser.add_argument("--db", help="SQLite 路径（按 run 标识取报告时用）")
+
+    segments_parser = sub.add_parser(
+        "segments", help="页面分段耗时：按标签顺序从 marks 时间轴算相邻标签时间差"
+    )
+    segments_parser.add_argument("run", help="report.json 路径或 run 标识")
+    segments_parser.add_argument(
+        "--labels",
+        default=",".join(segments.DEFAULT_LABELS),
+        help=(
+            "逗号分隔的分段标签顺序"
+            f"（默认 {','.join(segments.DEFAULT_LABELS)}）"
+        ),
+    )
+    segments_parser.add_argument(
+        "--strict",
+        action="store_true",
+        help="标签缺失/乱序/重复时抛错退出（默认如实输出 not_tested 与原因）",
+    )
+    segments_parser.add_argument("--runs-dir", help="run 产物根目录（按 run 标识取报告时用）")
+    segments_parser.add_argument("--db", help="SQLite 路径（按 run 标识取报告时用）")
 
     sub.add_parser(
         "serve",
@@ -606,6 +659,51 @@ def _run_leak(args: argparse.Namespace, kit_factory=None) -> int:
     return 0
 
 
+def _load_report(source: str, runs_dir_arg: str | None, db_arg: str | None) -> dict:
+    """取一份报告：既有文件按 report.json 读，否则当 run 标识从 store 重组。"""
+    path = Path(source)
+    if path.is_file():
+        return json.loads(path.read_text(encoding="utf-8"))
+    repo_root = default_repo_root()
+    store = PerfStore(db_arg or repo_root / "data" / "mobile_perf.db")
+    return assemble_run_report(
+        source, runs_dir=Path(runs_dir_arg or repo_root / "runs"), store=store
+    )
+
+
+def _run_overhead(args: argparse.Namespace) -> int:
+    try:
+        report_on = _load_report(args.on, args.runs_dir, args.db)
+        report_off = _load_report(args.off, args.runs_dir, args.db)
+        result = overhead.compare_overhead(
+            report_on,
+            report_off,
+            metrics=args.metric or None,
+            threshold_pct=args.threshold_pct,
+            statistic=args.statistic,
+            min_samples=args.min_samples,
+        ).as_dict()
+    except (ValueError, OSError, json.JSONDecodeError, RunNotFoundError) as exc:
+        print(f"[mobile-perf] overhead 失败: {exc}", file=sys.stderr)
+        return 1
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return 0
+
+
+def _run_segments(args: argparse.Namespace) -> int:
+    labels = [item.strip() for item in args.labels.split(",") if item.strip()]
+    try:
+        report_data = _load_report(args.run, args.runs_dir, args.db)
+        result = segments.page_segments_from_report(
+            report_data, labels, strict=args.strict
+        ).as_dict()
+    except (ValueError, OSError, json.JSONDecodeError, RunNotFoundError) as exc:
+        print(f"[mobile-perf] segments 失败: {exc}", file=sys.stderr)
+        return 1
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return 0
+
+
 def _run_serve(args: argparse.Namespace, kit_factory=None) -> int:
     """§6.6：serve HTTP 模式仅预留接口不实现（回环 + gate 门控，形态对齐 viewer）。"""
     print("[mobile-perf] serve 为预留接口，未实现（设计方案 §6.6）", file=sys.stderr)
@@ -624,6 +722,10 @@ def main(argv: list[str] | None = None, *, kit_factory=None) -> int:
         return _run_trend(args, kit_factory)
     if args.command == "leak":
         return _run_leak(args, kit_factory)
+    if args.command == "overhead":
+        return _run_overhead(args)
+    if args.command == "segments":
+        return _run_segments(args)
     if args.command == "serve":
         return _run_serve(args, kit_factory)
     if args.command == "netprof":

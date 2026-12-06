@@ -205,6 +205,43 @@ METRICS: dict[str, MetricSpec] = {
             "app_frame_jank_streak_max", "帧", "pc_supplement",
             "最长连续超时帧段", "Max consecutive janky frames",
         ),
+        # 帧耗时分位数补齐（P2-03 帧指标验收需要 p95 与 max；p50/p90/p99 见上）
+        MetricSpec(
+            "app_frame_p95_ms", "ms", "pc_supplement",
+            "帧耗时P95", "Frame duration P95",
+        ),
+        MetricSpec(
+            "app_frame_max_ms", "ms", "pc_supplement",
+            "帧耗时最大值", "Frame duration max",
+        ),
+        # build/raster 拆分（framestats 的 IssueDrawCommandsStart 为分界）：
+        # build = IntendedVsync→IssueDrawCommandsStart（应用侧），
+        # raster = IssueDrawCommandsStart→FrameCompleted（渲染侧），两者之和等于帧耗时。
+        # 取不到分界列时这些指标不产出，不以帧耗时冒充。
+        MetricSpec(
+            "app_frame_build_p90_ms", "ms", "pc_supplement",
+            "帧Build耗时P90", "Frame build duration P90",
+        ),
+        MetricSpec(
+            "app_frame_build_p95_ms", "ms", "pc_supplement",
+            "帧Build耗时P95", "Frame build duration P95",
+        ),
+        MetricSpec(
+            "app_frame_build_max_ms", "ms", "pc_supplement",
+            "帧Build耗时最大值", "Frame build duration max",
+        ),
+        MetricSpec(
+            "app_frame_raster_p90_ms", "ms", "pc_supplement",
+            "帧Raster耗时P90", "Frame raster duration P90",
+        ),
+        MetricSpec(
+            "app_frame_raster_p95_ms", "ms", "pc_supplement",
+            "帧Raster耗时P95", "Frame raster duration P95",
+        ),
+        MetricSpec(
+            "app_frame_raster_max_ms", "ms", "pc_supplement",
+            "帧Raster耗时最大值", "Frame raster duration max",
+        ),
         # 弱网直通档（ticket 17）：代理侧观察到的 TCP 流「建立→首字节」耗时。
         # 不解密，故无 URL/状态码；接口级明细归 ticket 18 的解密档
         MetricSpec(

@@ -158,6 +158,7 @@ def build_report(
     network: dict[str, Any] | None = None,
     gpu: dict[str, Any] | None = None,
     api: dict[str, Any] | None = None,
+    segments: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """把采集元数据、会话记录与产物清单聚合为报告字典（JSON 与 HTML 共用）。
 
@@ -226,6 +227,10 @@ def build_report(
     # 与 frames 一样只做补充，不改变 metricsSummary 的数值口径
     if gpu is not None:
         report["gpu"] = {**gpu, "source": "dumpsys_and_sysfs"}
+    # 页面分段耗时（segments）：与整页耗时**不同口径**——整页是"打标到画面稳定"，
+    # 分段是"相邻标签的时间差"，两者不可互算，故分键呈现
+    if segments is not None:
+        report["segments"] = {**segments, "source": "marks_adjacent_labels"}
     return report
 
 
@@ -352,6 +357,8 @@ def assemble_run_report(
         frames=meta.get("frames"),
         # 网络剖面结论同样随 meta.json 持久化（档位是可比性维度，不能丢）
         network=meta.get("network"),
+        # 页面分段结论同样随 meta.json 持久化，重组报告时口径一致
+        segments=meta.get("segments"),
     )
 
 

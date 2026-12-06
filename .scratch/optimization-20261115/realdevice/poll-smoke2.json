@@ -1,0 +1,68 @@
+{
+  "kgsl-node-missing": {
+    "rounds": 4,
+    "errors": 0,
+    "gpu_source": null,
+    "values_seen": {
+      "temp_battery_c": [
+        29.7
+      ],
+      "gpu_util_pct": [],
+      "gpu_mem_mb": [
+        79.46484375,
+        79.71484375
+      ],
+      "app_thread_count": [
+        141
+      ],
+      "app_fd_count": [],
+      "device_thermal_status": [
+        0
+      ],
+      "cpu_freq_max_mhz": [
+        2572.8
+      ]
+    },
+    "degraded": [
+      {
+        "key": "gpu_util_pct",
+        "reason": "output_unparseable_or_unsupported",
+        "stages": [
+          "kgsl:kgsl_not_readable",
+          "dumpsys:unparseable"
+        ]
+      },
+      {
+        "key": "app_fd_count",
+        "reason": "output_unparseable_or_unsupported",
+        "stages": [
+          "fd_not_readable"
+        ]
+      }
+    ]
+  },
+  "gpu-rest-10x": [
+    "10147 1520986",
+    "0       0",
+    "0       0",
+    "0       0",
+    "0       0",
+    "0       0",
+    "0       0",
+    "0       0",
+    "0       0",
+    "0       0"
+  ],
+  "gpu-swipe-10x": [
+    "107733 1003665",
+    "177657 1014838",
+    "177657 1014838",
+    "238116 1013865",
+    "191994 1002821",
+    "227250 1005472",
+    "227250 1005472",
+    "224307 1010915",
+    "224307 1010915",
+    "224085 1009923"
+  ]
+}

@@ -1,0 +1,517 @@
+{
+  "schemaVersion": 3.2,
+  "generatedAt": "2026-12-05T01:54:05.189Z",
+  "source": "desktop-rich",
+  "usageSource": "transcript-ratio",
+  "availability": {
+    "credits": "measured",
+    "roundTrips": "measured",
+    "contextRatio": "measured",
+    "tokens": "derived",
+    "outputTokens": "unavailable",
+    "cachedTokens": "unavailable",
+    "categoryShare": "derived",
+    "toolShare": "derived",
+    "fileShare": "derived",
+    "systemPrompt": "derived",
+    "contextWindow": "measured",
+    "compactions": "measured",
+    "compactionCost": "measured",
+    "model": "measured",
+    "title": "measured",
+    "toolCalls": "measured",
+    "fileReads": "measured",
+    "userTurns": "measured",
+    "userContextLimit": "fallback"
+  },
+  "session": {
+    "id": "b296b689-d6e9-4bd9-847a-eb207f5a600a",
+    "title": "确认一下我本地版本和GitHub上面最新版本是否",
+    "titleSource": "first-user",
+    "model": "dfmodel",
+    "modelSource": "runtime-config",
+    "cwd": "D:\\workspace\\claudecode-test\\moblie-xn",
+    "turns": 2,
+    "roundTrips": 8,
+    "compactions": 0,
+    "startedAt": "2026-12-05T01:52:28.837Z",
+    "endedAt": "2026-12-05T01:54:05.021Z"
+  },
+  "context": {
+    "contextWindow": 1000000,
+    "contextWindowSource": "runtime-config",
+    "systemPromptTokens": 18594,
+    "netContextTokens": 39323,
+    "peakContextTokens": 39323,
+    "peakContextRatio": 0.039323,
+    "peakSessionTokens": 39323,
+    "peakSessionRatio": 0.039323,
+    "peakSessionNotable": false,
+    "peakAdvice": {
+      "level": "low",
+      "tone": "info",
+      "text": "低于盈亏线（39%）。此时压缩在 token 上是亏的：省下的还不够付摘要输出加压缩后重读，别压"
+    },
+    "userContextLimit": 200000,
+    "userContextLimitSource": "default",
+    "peakUserRatio": 0.196615,
+    "peakUserAdvice": {
+      "level": "low",
+      "tone": "info",
+      "text": "低于盈亏线（39%）。此时压缩在 token 上是亏的：省下的还不够付摘要输出加压缩后重读，别压"
+    },
+    "currentContextTokens": 39323,
+    "netUserRatio": 0.196615,
+    "netUserAdvice": {
+      "level": "low",
+      "tone": "info",
+      "text": "低于盈亏线（39%）。此时压缩在 token 上是亏的：省下的还不够付摘要输出加压缩后重读，别压"
+    },
+    "netWindowRatio": 0.039323,
+    "observedAutoCompactions": 0,
+    "observedAutoTriggerTokens": null,
+    "autoTriggerRatio": null,
+    "thresholdNotEnforced": true
+  },
+  "totals": {
+    "billedInputTokens": 289345,
+    "netContextTokens": 39323,
+    "peakContextTokens": 39323,
+    "amplification": 7.36,
+    "attributedTokens": 289345,
+    "coverage": 1,
+    "credits": 3.162,
+    "originalCredits": 3.162,
+    "outputTokens": 0,
+    "cachedTokens": 0,
+    "cachedTrips": 0,
+    "cachedShare": 0,
+    "toolCalls": 8,
+    "fileReads": 2
+  },
+  "creditsCoverage": {
+    "trips": 8,
+    "roundTrips": 8,
+    "tokens": 289345,
+    "tokenShare": 1,
+    "full": true
+  },
+  "compactionCost": {
+    "count": 0,
+    "items": [],
+    "totals": {
+      "preTokens": 0,
+      "postTokens": 0,
+      "savedTokens": 0,
+      "measured": 0
+    }
+  },
+  "proxy": {
+    "matched": 0,
+    "requests": 8,
+    "breakdown": {
+      "proxy": 0,
+      "transcriptTokens": 0,
+      "transcriptRatio": 8
+    },
+    "logPath": "C:\\Users\\williamzeng\\.qoder-credits-proxy\\usage.jsonl",
+    "logExists": false,
+    "logRecords": 0,
+    "configured": false,
+    "enabled": true,
+    "port": 49787,
+    "lastRecordAt": null,
+    "dormant": false,
+    "status": null,
+    "statusSuperseded": false
+  },
+  "byCategory": [
+    {
+      "key": "tool_result",
+      "label": "工具返回",
+      "tokens": 23355,
+      "share": 0.08071625401105918
+    },
+    {
+      "key": "system",
+      "label": "系统提示词",
+      "tokens": 148752,
+      "share": 0.5140990858663533
+    },
+    {
+      "key": "assistant_thinking",
+      "label": "模型思考",
+      "tokens": 11011,
+      "share": 0.03805600444664659
+    },
+    {
+      "key": "assistant_tool_use",
+      "label": "工具调用",
+      "tokens": 1605,
+      "share": 0.0055456320771001275
+    },
+    {
+      "key": "assistant_text",
+      "label": "模型回复",
+      "tokens": 2360,
+      "share": 0.008157060764119413
+    },
+    {
+      "key": "user_input",
+      "label": "用户输入",
+      "tokens": 232,
+      "share": 0.0008025570764207434
+    },
+    {
+      "key": "attachment",
+      "label": "附件/技能",
+      "tokens": 102030,
+      "share": 0.3526234057583007
+    }
+  ],
+  "byCategoryDetail": [
+    {
+      "key": "tool_result",
+      "label": "工具返回",
+      "tokens": 23355,
+      "share": 0.08071625401105918,
+      "children": [
+        {
+          "tool": "Read",
+          "label": "C:/Users/williamzeng/.qoder-cn/memory/feedback-workbench-preflight-protocol.md",
+          "kind": "read",
+          "tokens": 11752,
+          "share": 0.04061420735183518,
+          "catShare": 0.503172599489943,
+          "trips": 7
+        },
+        {
+          "tool": "Bash",
+          "label": "（无路径）",
+          "kind": "shell",
+          "tokens": 7816,
+          "share": 0.02701390743545752,
+          "catShare": 0.3346774174103305,
+          "trips": 25
+        },
+        {
+          "tool": "Read",
+          "label": "C:/Users/williamzeng/.qoder-cn/memory/reference-shared-preferences.md",
+          "kind": "read",
+          "tokens": 3787,
+          "share": 0.01308813922376647,
+          "catShare": 0.16214998309972642,
+          "trips": 7
+        }
+      ]
+    },
+    {
+      "key": "system",
+      "label": "系统提示词",
+      "tokens": 148752,
+      "share": 0.5140990858663533,
+      "children": []
+    },
+    {
+      "key": "assistant_thinking",
+      "label": "模型思考",
+      "tokens": 11011,
+      "share": 0.03805600444664659,
+      "children": []
+    },
+    {
+      "key": "assistant_tool_use",
+      "label": "工具调用",
+      "tokens": 1605,
+      "share": 0.0055456320771001275,
+      "children": [
+        {
+          "tool": "Bash",
+          "label": "（无路径）",
+          "kind": "shell",
+          "tokens": 1270,
+          "share": 0.004388669493783754,
+          "catShare": 0.7913740819384899,
+          "trips": 25
+        },
+        {
+          "tool": "Read",
+          "label": "C:/Users/williamzeng/.qoder-cn/memory/feedback-workbench-preflight-protocol.md",
+          "kind": "read",
+          "tokens": 174,
+          "share": 0.0006025846788106109,
+          "catShare": 0.10865933232370316,
+          "trips": 7
+        },
+        {
+          "tool": "Read",
+          "label": "C:/Users/williamzeng/.qoder-cn/memory/reference-shared-preferences.md",
+          "kind": "read",
+          "tokens": 160,
+          "share": 0.0005543779045057621,
+          "catShare": 0.09996658573780691,
+          "trips": 7
+        }
+      ]
+    },
+    {
+      "key": "assistant_text",
+      "label": "模型回复",
+      "tokens": 2360,
+      "share": 0.008157060764119413,
+      "children": []
+    },
+    {
+      "key": "user_input",
+      "label": "用户输入",
+      "tokens": 232,
+      "share": 0.0008025570764207434,
+      "children": []
+    },
+    {
+      "key": "attachment",
+      "label": "附件/技能",
+      "tokens": 102030,
+      "share": 0.3526234057583007,
+      "children": []
+    }
+  ],
+  "byTool": [
+    {
+      "tool": "Read",
+      "tokens": 15873,
+      "calls": 2,
+      "perCall": 7937,
+      "share": 0.054859309158918027
+    },
+    {
+      "tool": "Bash",
+      "tokens": 9086,
+      "calls": 6,
+      "perCall": 1514,
+      "share": 0.031402576929241276
+    }
+  ],
+  "byFile": [
+    {
+      "attr": "file:C:\\Users\\williamzeng\\.qoder-cn\\memory\\feedback-workbench-preflight-protocol.md",
+      "label": "C:/Users/williamzeng/.qoder-cn/memory/feedback-workbench-preflight-protocol.md",
+      "kind": "read",
+      "tool": "Read",
+      "selfTokens": 1710,
+      "reads": 1,
+      "trips": 14,
+      "billed": 11926,
+      "perRead": 11926,
+      "share": 0.04121679203064578
+    },
+    {
+      "attr": "file:C:\\Users\\williamzeng\\.qoder-cn\\memory\\reference-shared-preferences.md",
+      "label": "C:/Users/williamzeng/.qoder-cn/memory/reference-shared-preferences.md",
+      "kind": "read",
+      "tool": "Read",
+      "selfTokens": 566,
+      "reads": 1,
+      "trips": 14,
+      "billed": 3947,
+      "perRead": 3947,
+      "share": 0.013642517128272233
+    }
+  ],
+  "byAttr": [
+    {
+      "attr": "system",
+      "tokens": 148752,
+      "share": 0.5140990858663533
+    },
+    {
+      "attr": "attachment",
+      "tokens": 102030,
+      "share": 0.3526234057583007
+    },
+    {
+      "attr": "tool_result|Read",
+      "tokens": 15539,
+      "share": 0.053702346575601655
+    },
+    {
+      "attr": "assistant_thinking",
+      "tokens": 11011,
+      "share": 0.03805600444664659
+    },
+    {
+      "attr": "tool_result|Bash",
+      "tokens": 7816,
+      "share": 0.02701390743545752
+    },
+    {
+      "attr": "assistant_text",
+      "tokens": 2360,
+      "share": 0.008157060764119413
+    },
+    {
+      "attr": "tool_use|Bash",
+      "tokens": 1270,
+      "share": 0.004388669493783754
+    },
+    {
+      "attr": "tool_use|Read",
+      "tokens": 335,
+      "share": 0.001156962583316373
+    },
+    {
+      "attr": "user_input",
+      "tokens": 232,
+      "share": 0.0008025570764207434
+    }
+  ],
+  "byRequest": [
+    {
+      "index": 1,
+      "time": "09:52",
+      "ratio": 0.031417,
+      "inputTokens": 31417,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 1.575,
+      "originalCredits": 1.575,
+      "afterCompact": false
+    },
+    {
+      "index": 2,
+      "time": "09:52",
+      "ratio": 0.034228,
+      "inputTokens": 34228,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.257,
+      "originalCredits": 0.257,
+      "afterCompact": false
+    },
+    {
+      "index": 3,
+      "time": "09:52",
+      "ratio": 0.034637,
+      "inputTokens": 34637,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.159,
+      "originalCredits": 0.159,
+      "afterCompact": false
+    },
+    {
+      "index": 4,
+      "time": "09:52",
+      "ratio": 0.036199,
+      "inputTokens": 36199,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.218,
+      "originalCredits": 0.218,
+      "afterCompact": false
+    },
+    {
+      "index": 5,
+      "time": "09:52",
+      "ratio": 0.036544,
+      "inputTokens": 36544,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.401,
+      "originalCredits": 0.401,
+      "afterCompact": false
+    },
+    {
+      "index": 6,
+      "time": "09:53",
+      "ratio": 0.038201,
+      "inputTokens": 38201,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.223,
+      "originalCredits": 0.223,
+      "afterCompact": false
+    },
+    {
+      "index": 7,
+      "time": "09:53",
+      "ratio": 0.038796,
+      "inputTokens": 38796,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.185,
+      "originalCredits": 0.185,
+      "afterCompact": false
+    },
+    {
+      "index": 8,
+      "time": "09:54",
+      "ratio": 0.039323,
+      "inputTokens": 39323,
+      "outputTokens": null,
+      "usageSource": "transcript-ratio",
+      "credits": 0.142,
+      "originalCredits": 0.142,
+      "afterCompact": false
+    }
+  ],
+  "identity": {
+    "sumAttributed": 289345,
+    "billedInputTokens": 289345,
+    "absDiff": 0,
+    "ok": true
+  },
+  "pluginVersion": "2.7.4",
+  "selfCmd": "\"C:\\Users\\williamzeng\\.qoder-cn\\plugins\\cache\\qoder-marketplace\\qoder-credits-inspector\\2.7.4\\bin\\credits-inspector.cmd\" cli",
+  "linkHealth": {
+    "matched": 0,
+    "requests": 8,
+    "coverage": 0,
+    "usageSource": "transcript-ratio",
+    "breakdown": {
+      "proxy": 0,
+      "transcriptTokens": 0,
+      "transcriptRatio": 8
+    },
+    "logRecords": 0,
+    "lastRecordAt": null,
+    "recentRequests": 0,
+    "proxyErrors": null,
+    "clientAbort": null,
+    "clientAbortMaxMs": null,
+    "upstreamRejected": null,
+    "aborted": null,
+    "truncated": null,
+    "noUsage": null,
+    "slowestMs": null,
+    "supersededFailure": null
+  },
+  "subagents": {
+    "scanned": false,
+    "dir": null,
+    "probedPaths": [
+      "C:\\Users\\williamzeng\\.qoder-cn\\projects\\D--workspace-claudecode-test-moblie-xn\\b296b689-d6e9-4bd9-847a-eb207f5a600a\\subagents",
+      "C:\\Users\\williamzeng\\.qoder-cn\\projects\\b296b689-d6e9-4bd9-847a-eb207f5a600a\\subagents"
+    ],
+    "reason": "no-dir",
+    "count": 0,
+    "items": [],
+    "totals": {
+      "roundTrips": 0,
+      "billedInputTokens": 0,
+      "credits": 0,
+      "originalCredits": 0
+    },
+    "combined": {
+      "roundTrips": 8,
+      "billedInputTokens": 289345,
+      "credits": 3.162,
+      "originalCredits": 3.162
+    }
+  },
+  "manual": null,
+  "artifacts": {
+    "report": "report.json",
+    "canvas": "确认一下我本地版本和GitHub上面最新版本是否__b296b689.canvas.tsx"
+  }
+}

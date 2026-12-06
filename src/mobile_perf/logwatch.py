@@ -16,9 +16,10 @@ from __future__ import annotations
 import re
 import subprocess
 import threading
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from datetime import datetime
+from pathlib import Path
 from typing import Any
 
 from . import metrics as metrics_module
@@ -29,6 +30,16 @@ CRASH_DEDUPE_WINDOW_S = 10.0
 
 CRASH_SOURCE_MAIN = "logcat_main"
 CRASH_SOURCE_EVENTS = "logcat_events"
+
+# 输入分发超时（ActivityManager/InputDispatcher 判定后可能强杀页面）：它既不是
+# FATAL EXCEPTION 也不一定带 ``ANR in <pkg>``，历史上会被解析器静默丢弃。这里
+# 单独成一类事件入时间轴，**不并入 app_anr_count**——两者口径不同，混算会掩盖
+# 「无异常日志但被强杀」这一类问题。
+KIND_INPUT_DISPATCH_TIMEOUT = "input_dispatch_timeout"
+_INPUT_DISPATCH_MARKER = "input dispatching timed out"
+_WINDOW_PACKAGE_RE = re.compile(
+    r"Window\{[0-9a-fA-F]+ u\d+ ([a-zA-Z][A-Za-z0-9_]*(?:\.[A-Za-z0-9_]+)+)/"
+)
 
 # 会话级稳定性计数（perf-metrics-expansion 03）：只计 detail.package 归属目标包
 # 的事件；未归属（package=None）事件留时间轴人工判读，单独计数落 meta，
@@ -294,13 +305,28 @@ class LogcatParser:
         if parsed is None:
             return []
         message = parsed.message
+        events: list[RawEvent] = []
+        if _INPUT_DISPATCH_MARKER in message.lower():
+            # 与 ANR 判定并存：同一行若同时是 ANR，两类事件都保留，各自口径不互相顶替
+            events.append(
+                _event_dict(
+                    RawEvent(
+                        kind=KIND_INPUT_DISPATCH_TIMEOUT,
+                        source=CRASH_SOURCE_MAIN,
+                        message=message,
+                        pid=parsed.pid,
+                        package=_input_dispatch_package(message),
+                        device_epoch_s=parsed.epoch_s,
+                    )
+                )
+            )
         if "FATAL EXCEPTION" in message:
             self._pending = _PendingCrash(
                 pid=parsed.pid, first_line=line.rstrip("\n"), epoch_s=parsed.epoch_s
             )
-            return []
+            return events
         if parsed.tag == "am_crash":
-            return [
+            events.append(
                 _event_dict(RawEvent(
                     kind="crash",
                     source=CRASH_SOURCE_EVENTS,
@@ -309,9 +335,10 @@ class LogcatParser:
                     package=_package_from_bracket(message),
                     device_epoch_s=parsed.epoch_s,
                 ))
-            ]
+            )
+            return events
         if parsed.tag == "am_anr":
-            return [
+            events.append(
                 _event_dict(RawEvent(
                     kind="anr",
                     source=CRASH_SOURCE_EVENTS,
@@ -320,10 +347,11 @@ class LogcatParser:
                     package=_package_from_bracket(message),
                     device_epoch_s=parsed.epoch_s,
                 ))
-            ]
+            )
+            return events
         if "ANR in" in message:
             match = _ANR_PACKAGE_RE.search(message)
-            return [
+            events.append(
                 _event_dict(RawEvent(
                     kind="anr",
                     source=CRASH_SOURCE_MAIN,
@@ -332,11 +360,34 @@ class LogcatParser:
                     package=match.group(1) if match else None,
                     device_epoch_s=parsed.epoch_s,
                 ))
-            ]
-        return []
+            )
+        return events
 
 
 # ---------- 旁路监听进程（不持有 gate 设备权） ----------
+
+def _input_dispatch_package(message: str) -> str | None:
+    """输入分发超时行的包名：优先 ``ANR in <pkg>``，其次窗口令牌；都没有则不猜。"""
+    match = _ANR_PACKAGE_RE.search(message) or _WINDOW_PACKAGE_RE.search(message)
+    return match.group(1) if match else None
+
+
+def match_app_log_line(
+    line: str, tags: Sequence[str] = (), keywords: Sequence[str] = ()
+) -> bool:
+    """判断一行 logcat 是否属于被测 App 自身日志（按 tag 或消息关键字）。
+
+    供 App 日志旁路落盘使用：解析器只认 crash/anr，其余行原本直接丢弃；需要
+    Dio/FrameTiming/看板等 App 自产日志时，用它把命中行留下来。
+    """
+    parsed = parse_logcat_line(line)
+    if parsed is None:
+        return False
+    if tags and parsed.tag in tuple(tags):
+        return True
+    lowered = parsed.message.lower()
+    return any(keyword.lower() in lowered for keyword in keywords)
+
 
 LOGCAT_ARGS = ["logcat", "-v", "threadtime,epoch", "-b", "main", "-b", "events", "-T", "1"]
 
@@ -376,6 +427,9 @@ class LogWatch:
         clock_offset_s: float | None = None,
         spawn: Spawner | None = None,
         stack_max: int = STACK_MAX_LINES,
+        app_log_tags: Sequence[str] = (),
+        app_log_keywords: Sequence[str] = (),
+        app_log_path: str | Path | None = None,
     ):
         self._command = [adb_path, "-s", serial, *LOGCAT_ARGS]
         self._spawn = spawn or default_spawn(adb_path)
@@ -386,10 +440,25 @@ class LogWatch:
         self._thread: threading.Thread | None = None
         self._events: list[dict[str, Any]] = []
         self._lock = threading.Lock()
+        # App 自产日志旁路：命中行原样落盘，供宿主用自己的解析器处理
+        self._app_log_tags = tuple(app_log_tags)
+        self._app_log_keywords = tuple(app_log_keywords)
+        self._app_log_path = Path(app_log_path) if app_log_path is not None else None
+        self._app_log_handle: Any | None = None
+        self._app_log_lines = 0
+
+    @property
+    def app_log_lines(self) -> int:
+        """已落盘的 App 日志行数；未开启旁路时恒为 0。"""
+        with self._lock:
+            return self._app_log_lines
 
     def start(self) -> None:
         if self._thread is not None:
             raise RuntimeError("logwatch already started")
+        if self._app_log_path is not None:
+            self._app_log_path.parent.mkdir(parents=True, exist_ok=True)
+            self._app_log_handle = self._app_log_path.open("a", encoding="utf-8")
         self._process = self._spawn(self._command)
         self._thread = threading.Thread(target=self._read_loop, daemon=True)
         self._thread.start()
@@ -399,9 +468,19 @@ class LogWatch:
             stream = self._process.stdout if self._process is not None else []
             for line in stream:
                 self._absorb(self._parser.feed(line))
+                self._sink(line)
         except Exception:  # noqa: BLE001 - 流随进程终止而关闭属正常结束
             pass
         self._absorb(self._parser.flush())
+
+    def _sink(self, line: str) -> None:
+        if self._app_log_handle is None:
+            return
+        if not match_app_log_line(line, self._app_log_tags, self._app_log_keywords):
+            return
+        with self._lock:
+            self._app_log_handle.write(line if line.endswith("\n") else line + "\n")
+            self._app_log_lines += 1
 
     def _absorb(self, events: list[dict[str, Any]]) -> None:
         if not events:
@@ -426,6 +505,9 @@ class LogWatch:
                     pass
         self._thread.join(timeout=timeout_s)
         self._thread = None
+        if self._app_log_handle is not None:
+            self._app_log_handle.close()
+            self._app_log_handle = None
         with self._lock:
             raw = list(self._events)
         return self._finalize(raw)

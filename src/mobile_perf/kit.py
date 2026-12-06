@@ -5,7 +5,7 @@ from __future__ import annotations
 import dataclasses
 import logging
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Protocol
@@ -19,8 +19,10 @@ from . import leak as leak_module
 from . import logwatch as logwatch_module
 from . import metrics as metrics_module
 from . import netprof as netprof_module
+from . import overhead as overhead_module
 from . import pageflow as pageflow_module
 from . import report as report_module
+from . import segments as segments_module
 from . import startup as startup_module
 from . import supplement as supplement_module
 from .adb import default_repo_root, resolve_adb
@@ -204,6 +206,7 @@ class CollectScope:
         net_mitmdump: str | None = None,
         net_port: int = netprof_module.DEFAULT_PORT,
         capture: CaptureOptions | None = None,
+        segment_labels: Sequence[str] | None = None,
     ):
         self._kit = kit
         self.target = target
@@ -218,6 +221,11 @@ class CollectScope:
         self._net_mitmdump = net_mitmdump
         self._net_port = net_port
         self._capture = capture if capture is not None else CaptureOptions()
+        # 页面分段标签（segments）：None=不产出 segments 键；给了标签就在 finalize
+        # 时从 marks 时间轴派生分段耗时，缺失/乱序/重复如实 not_tested
+        self._segment_labels = (
+            tuple(segment_labels) if segment_labels is not None else None
+        )
         # 抓包与弱网正交：没有显式档位时仅内部用 none+decrypt 起代理，
         # sessions.net_profile 仍写 None，报告用 captureOnly 标注
         self._capture_only = False
@@ -629,6 +637,13 @@ class CollectScope:
             row = pageflow_module.aggregate_row(page_results)
             if row is not None:
                 page_aggregates = [row]
+        # 页面分段耗时：只按宿主显式给的标签顺序派生相邻标签时间差；标签缺失/
+        # 乱序/重复一律如实 not_tested（不静默补零），结论随 meta 与报告落盘
+        segments_meta: dict[str, Any] | None = None
+        if self._segment_labels is not None:
+            segments_meta = segments_module.page_segments(
+                record.marks, self._segment_labels
+            ).as_dict()
         # 弱网连接级耗时（ticket 17）：只有代理侧日志真的看到连接才有值；
         # 未生效时不出数，由下方 not_tested 标注与事件说明原因
         net_aggregates: list[dict[str, Any]] = []
@@ -787,6 +802,7 @@ class CollectScope:
             "supplement": supplement_info,
             "frames": frame_meta,
             "pages": page_meta,
+            "segments": segments_meta,
             "network": net_meta,
             "startup": startup_meta,
             "logwatch": (
@@ -824,6 +840,7 @@ class CollectScope:
             pages=page_meta,
             network=net_meta,
             api=api_breakdown,
+            segments=segments_meta,
             # GPU 双源（ticket 16）：数据源与降级链随报告落盘，报告据此标注口径
             gpu=(
                 {
@@ -1663,6 +1680,49 @@ class PerfKit:
         }
         return _judge_report(report, spec.resolved(profile=profile, data=data))
 
+    def compare_overhead(
+        self,
+        report_on: dict[str, Any],
+        report_off: dict[str, Any],
+        *,
+        metrics: Sequence[str] | None = None,
+        threshold_pct: float | None = None,
+        statistic: str = "median",
+        min_samples: int = overhead_module.DEFAULT_MIN_SAMPLES,
+    ) -> dict[str, Any]:
+        """采集开销对照门面（纯函数转发，不读库、不连设备）。
+
+        同一场景跑两次（一次开采集 ``report_on``、一次关采集 ``report_off``）后
+        逐指标量化差异。阈值归宿主：``threshold_pct`` 不传时只给差值、不判定。
+        样本不足 / 任一侧缺该指标 / 任一侧标 not_tested / 关采集侧为 0 →
+        ``not_tested``，不静默当成"无差异"。详见 :mod:`mobile_perf.overhead`。
+        """
+        return overhead_module.compare_overhead(
+            report_on,
+            report_off,
+            metrics=metrics,
+            threshold_pct=threshold_pct,
+            statistic=statistic,
+            min_samples=min_samples,
+        ).as_dict()
+
+    def page_segments(
+        self,
+        report: dict[str, Any],
+        labels: Sequence[str] = segments_module.DEFAULT_LABELS,
+        *,
+        strict: bool = False,
+    ) -> dict[str, Any]:
+        """页面分段耗时门面（纯函数转发，不读库、不连设备）。
+
+        按 ``labels`` 顺序从报告 ``marks`` 时间轴算相邻标签的时间差。标签缺失 /
+        时刻不单调 / 标签重复一律如实 ``not_tested``（``strict=True`` 时改抛
+        ``SegmentError``），不静默补零。详见 :mod:`mobile_perf.segments`。
+        """
+        return segments_module.page_segments_from_report(
+            report, labels, strict=strict
+        ).as_dict()
+
     def collect(
         self,
         spec: SessionSpec | None = None,
@@ -1684,6 +1744,7 @@ class PerfKit:
         net_port: int = netprof_module.DEFAULT_PORT,
         capture_har: bool = False,
         capture_options: CaptureOptions | None = None,
+        segment_labels: Sequence[str] | None = None,
     ) -> CollectScope:
         """打开交互式采集窗口（设计方案 §6.2）：with 块内 UI 驱动 + mark。
 
@@ -1766,6 +1827,7 @@ class PerfKit:
             net_mitmdump=net_mitmdump,
             net_port=net_port,
             capture=resolved_capture,
+            segment_labels=segment_labels,
         )
 
     def run_collect(

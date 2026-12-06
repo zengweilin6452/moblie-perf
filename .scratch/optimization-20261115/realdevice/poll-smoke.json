@@ -1,0 +1,225 @@
+[
+  {
+    "scenario": "normal-trainapp",
+    "target_pkg": "com.sinosoft.trainapp",
+    "rounds": 4,
+    "errors": 0,
+    "gpu_source": "kgsl_gpubusy",
+    "sample_count": 4,
+    "last_sample": {
+      "elapsed_s": 3.204,
+      "device_epoch_s": 1795840675.0,
+      "temp_battery_c": 29.3,
+      "gpu_util_pct": 0.0,
+      "gpu_util_source": "kgsl_gpubusy",
+      "gpu_mem_mb": 56.32421875,
+      "app_thread_count": 86,
+      "app_fd_count": null,
+      "device_thermal_status": 0,
+      "cpu_freq_max_mhz": 883.2
+    },
+    "values_seen": {
+      "temp_battery_c": [
+        29.3
+      ],
+      "gpu_util_pct": [
+        0.0
+      ],
+      "gpu_mem_mb": [
+        56.32421875
+      ],
+      "app_thread_count": [
+        86
+      ],
+      "app_fd_count": [],
+      "device_thermal_status": [
+        0
+      ],
+      "cpu_freq_max_mhz": [
+        883.2,
+        1804.8,
+        2572.8
+      ]
+    },
+    "degraded": [
+      {
+        "key": "app_fd_count",
+        "reason": "output_unparseable_or_unsupported",
+        "stages": [
+          "fd_not_readable"
+        ]
+      }
+    ]
+  },
+  {
+    "scenario": "pid-unavailable",
+    "target_pkg": "com.not.installed.foo",
+    "rounds": 4,
+    "errors": 0,
+    "gpu_source": "kgsl_gpubusy",
+    "sample_count": 4,
+    "last_sample": {
+      "elapsed_s": 3.302,
+      "device_epoch_s": 1795840679.0,
+      "temp_battery_c": 29.3,
+      "gpu_util_pct": 0.0,
+      "gpu_util_source": "kgsl_gpubusy",
+      "gpu_mem_mb": null,
+      "app_thread_count": null,
+      "app_fd_count": null,
+      "device_thermal_status": 0,
+      "cpu_freq_max_mhz": 1804.8
+    },
+    "values_seen": {
+      "temp_battery_c": [
+        29.3
+      ],
+      "gpu_util_pct": [
+        0.0
+      ],
+      "gpu_mem_mb": [],
+      "app_thread_count": [],
+      "app_fd_count": [],
+      "device_thermal_status": [
+        0
+      ],
+      "cpu_freq_max_mhz": [
+        1132.8,
+        1804.8,
+        2572.8
+      ]
+    },
+    "degraded": [
+      {
+        "key": "gpu_mem_mb",
+        "reason": "output_unparseable_or_unsupported",
+        "stages": [
+          "pid_unavailable"
+        ]
+      },
+      {
+        "key": "app_thread_count",
+        "reason": "output_unparseable_or_unsupported",
+        "stages": [
+          "pid_unavailable"
+        ]
+      },
+      {
+        "key": "app_fd_count",
+        "reason": "output_unparseable_or_unsupported",
+        "stages": [
+          "pid_unavailable"
+        ]
+      }
+    ]
+  },
+  {
+    "scenario": "pid-ambiguous",
+    "target_pkg": "init",
+    "rounds": 4,
+    "errors": 0,
+    "gpu_source": "kgsl_gpubusy",
+    "sample_count": 4,
+    "last_sample": {
+      "elapsed_s": 3.402,
+      "device_epoch_s": 1795840683.0,
+      "temp_battery_c": 29.3,
+      "gpu_util_pct": 0.0,
+      "gpu_util_source": "kgsl_gpubusy",
+      "gpu_mem_mb": null,
+      "app_thread_count": null,
+      "app_fd_count": null,
+      "device_thermal_status": 0,
+      "cpu_freq_max_mhz": 883.2
+    },
+    "values_seen": {
+      "temp_battery_c": [
+        29.3
+      ],
+      "gpu_util_pct": [
+        0.0
+      ],
+      "gpu_mem_mb": [],
+      "app_thread_count": [],
+      "app_fd_count": [],
+      "device_thermal_status": [
+        0
+      ],
+      "cpu_freq_max_mhz": [
+        787.2,
+        883.2
+      ]
+    },
+    "degraded": [
+      {
+        "key": "gpu_mem_mb",
+        "reason": "output_unparseable_or_unsupported",
+        "stages": [
+          "pid_ambiguous"
+        ]
+      },
+      {
+        "key": "app_thread_count",
+        "reason": "output_unparseable_or_unsupported",
+        "stages": [
+          "pid_ambiguous"
+        ]
+      },
+      {
+        "key": "app_fd_count",
+        "reason": "output_unparseable_or_unsupported",
+        "stages": [
+          "pid_ambiguous"
+        ]
+      }
+    ]
+  },
+  {
+    "scenario": "node-not-exist",
+    "target_pkg": "com.sinosoft.trainapp",
+    "rounds": 4,
+    "errors": 4,
+    "gpu_source": null,
+    "sample_count": 0,
+    "last_sample": null,
+    "values_seen": {
+      "temp_battery_c": [],
+      "gpu_util_pct": [],
+      "gpu_mem_mb": [],
+      "app_thread_count": [],
+      "app_fd_count": [],
+      "device_thermal_status": [],
+      "cpu_freq_max_mhz": []
+    },
+    "degraded": [
+      {
+        "key": "temp_battery_c",
+        "reason": "adb_command_failed"
+      },
+      {
+        "key": "gpu_util_pct",
+        "reason": "adb_command_failed"
+      },
+      {
+        "key": "gpu_mem_mb",
+        "reason": "adb_command_failed"
+      },
+      {
+        "key": "app_thread_count",
+        "reason": "adb_command_failed"
+      },
+      {
+        "key": "app_fd_count",
+        "reason": "adb_command_failed"
+      },
+      {
+        "key": "device_thermal_status",
+        "reason": "adb_command_failed"
+      },
+      {
+        "key": "cpu_freq_max_mhz",
+        "reason": "adb_command_failed"
+      }
+    ]
+  }
+]
